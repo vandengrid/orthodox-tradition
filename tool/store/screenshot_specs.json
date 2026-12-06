@@ -1,0 +1,10 @@
+{
+  "$comment": "Orthodox Tradition's store screenshot sizes: the mandatory/sharpest size per store slot, as in Vandengrid's shared screenshot_maker spec (re-verify against each store's current docs before a submission). The capture tool writes <platform>/shot.png; tool/store/make_store_screenshots.ps1 files it as store-screenshots/<platform>/<lang>/<n>-<shot>.png.",
+  "presets": [
+    { "platform": "windows",    "name": "shot", "width": 1920, "height": 1080, "orientation": "landscape", "note": "Microsoft Store, desktop" },
+    { "platform": "android",    "name": "shot", "width": 1080, "height": 1920, "orientation": "portrait",  "note": "Google Play, phone" },
+    { "platform": "ios-iphone", "name": "shot", "width": 1320, "height": 2868, "orientation": "portrait",  "note": "App Store, iPhone 6.9in (mandatory; smaller sizes are scaled from it)" },
+    { "platform": "ios-ipad",   "name": "shot", "width": 2064, "height": 2752, "orientation": "portrait",  "note": "App Store, iPad 13in (mandatory; smaller sizes are scaled from it)" },
+    { "platform": "macos",      "name": "shot", "width": 2880, "height": 1800, "orientation": "landscape", "note": "Mac App Store, 16:10" }
+  ]
+}

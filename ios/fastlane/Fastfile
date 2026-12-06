@@ -1,0 +1,160 @@
+# Used only by .github/workflows/ios-app-store-release.yml; every value comes from
+# the workflow's environment ("app-store" GitHub Environment), nothing is stored here.
+default_platform(:ios)
+
+platform :ios do
+  desc "Sign and upload the build; once the app is live, submit it for review"
+  lane :release do
+    key_path = ENV.fetch("ASC_KEY_PATH")
+    key_id = ENV.fetch("ASC_KEY_ID")
+    issuer_id = ENV.fetch("ASC_ISSUER_ID")
+    team_id = ENV.fetch("APPLE_TEAM_ID")
+    notes = File.read(ENV.fetch("NOTES_PATH")).strip
+
+    api_key = app_store_connect_api_key(key_id: key_id, issuer_id: issuer_id, key_filepath: key_path)
+
+    # Cloud-managed signing: xcodebuild fetches/creates the distribution
+    # certificate and profile itself with the API key (needs the Admin role).
+    auth = "-allowProvisioningUpdates -authenticationKeyPath #{key_path} " \
+           "-authenticationKeyID #{key_id} -authenticationKeyIssuerID #{issuer_id}"
+    archive = File.expand_path("../build/ios/OrthodoxWay.xcarchive", Dir.pwd)
+
+    # Archive unsigned: a signed archive needs a development profile, and Apple
+    # only issues those for registered devices -- the team has none.
+    build_app(
+      workspace: "Runner.xcworkspace",
+      scheme: "Runner",
+      configuration: "Release",
+      archive_path: archive,
+      skip_codesigning: true,
+      skip_package_ipa: true,
+      xcargs: "DEVELOPMENT_TEAM=#{team_id}"
+    )
+
+    # Export signs for the App Store with the cloud-managed distribution
+    # certificate. A separate call, because build_app also hands its xcargs to
+    # the export, which would pass the auth flags twice.
+    build_app(
+      skip_build_archive: true,
+      archive_path: archive,
+      export_method: "app-store",
+      export_team_id: team_id,
+      export_options: { signingStyle: "automatic", teamID: team_id },
+      output_directory: "../build/ios/ipa",
+      output_name: "OrthodoxWay.ipa",
+      export_xcargs: auth
+    )
+
+    if ENV["APP_STORE_LIVE"] == "true"
+      deliver(
+        api_key: api_key,
+        app_identifier: ENV.fetch("IOS_BUNDLE_ID"),
+        app_version: ENV.fetch("APP_VERSION"),
+        ipa: lane_context[SharedValues::IPA_OUTPUT_PATH],
+        platform: "ios",
+        release_notes: { "en-US" => notes },
+        skip_screenshots: true,
+        submit_for_review: true,
+        automatic_release: true,
+        force: true,
+        run_precheck_before_submit: false,
+        submission_information: {
+          export_compliance_uses_encryption: false,
+          add_id_info_uses_idfa: false
+        }
+      )
+    else
+      upload_to_testflight(
+        api_key: api_key,
+        ipa: lane_context[SharedValues::IPA_OUTPUT_PATH],
+        changelog: notes
+      )
+    end
+  end
+
+  desc "Same as :release, for the native macOS app (Mac App Store, same bundle ID)"
+  lane :release_mac do
+    key_path = ENV.fetch("ASC_KEY_PATH")
+    key_id = ENV.fetch("ASC_KEY_ID")
+    issuer_id = ENV.fetch("ASC_ISSUER_ID")
+    team_id = ENV.fetch("APPLE_TEAM_ID")
+    notes = File.read(ENV.fetch("NOTES_PATH")).strip
+
+    api_key = app_store_connect_api_key(key_id: key_id, issuer_id: issuer_id, key_filepath: key_path)
+
+    auth = "-allowProvisioningUpdates -authenticationKeyPath #{key_path} " \
+           "-authenticationKeyID #{key_id} -authenticationKeyIssuerID #{issuer_id}"
+
+    archive = File.expand_path("../build/macos/OrthodoxWay.xcarchive", Dir.pwd)
+
+    # The macOS project signs ad hoc ("-") by default for local runs; the store
+    # archive switches to the team's automatic signing (so the app keeps its
+    # sandbox entitlements)...
+    # (Archive only -- a development export would need registered Macs.)
+    # Dir.pwd is ios/fastlane inside a lane (actions resolve paths from ios/).
+    workspace = File.expand_path("../../macos/Runner.xcworkspace", Dir.pwd)
+    sh("xcodebuild archive -workspace #{workspace.shellescape} -scheme Runner " \
+       "-configuration Release -archivePath #{archive.shellescape} #{auth} " \
+       "DEVELOPMENT_TEAM=#{team_id} CODE_SIGN_STYLE=Automatic " \
+       "CODE_SIGN_IDENTITY=\"Apple Development\"")
+
+    # ...but the plugins' Swift Package resource bundles (privacy manifests in
+    # Contents/Resources) come out signed with that development certificate,
+    # and the App Store export does not re-sign them: Apple rejected 1.0.0 with
+    # ITMS-90284 for each one. Strip their signatures; the export re-signs the
+    # app, sealing them as ordinary resources.
+    Dir.glob("#{archive}/Products/Applications/*.app/Contents/Resources/*.bundle/Contents/_CodeSignature").each do |sig|
+      UI.message("Removing development signature: #{sig}")
+      FileUtils.rm_rf(sig)
+    end
+
+    # Export for the Mac App Store (installer package) with the cloud-managed
+    # distribution certificate. Plain xcodebuild: gym's export-only mode checks
+    # for an .ipa and fails a Mac export ("IPA invalid").
+    export_dir = File.expand_path("../../build/macos/pkg", Dir.pwd)
+    FileUtils.mkdir_p(export_dir)
+    options = File.join(export_dir, "ExportOptions.plist")
+    File.write(options, <<~PLIST)
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+      <plist version="1.0"><dict>
+        <key>method</key><string>app-store</string>
+        <key>teamID</key><string>#{team_id}</string>
+        <key>signingStyle</key><string>automatic</string>
+        <key>uploadSymbols</key><true/>
+      </dict></plist>
+    PLIST
+    sh("xcodebuild -exportArchive -archivePath #{archive.shellescape} " \
+       "-exportPath #{export_dir.shellescape} -exportOptionsPlist #{options.shellescape} #{auth}")
+    exported = Dir.glob("#{export_dir}/*.pkg").first || UI.user_error!("No .pkg in #{export_dir}")
+    pkg = File.join(export_dir, "OrthodoxWay.pkg")
+    FileUtils.mv(exported, pkg) unless exported == pkg
+
+    if ENV["APP_STORE_LIVE"] == "true"
+      deliver(
+        api_key: api_key,
+        app_identifier: ENV.fetch("IOS_BUNDLE_ID"),
+        app_version: ENV.fetch("APP_VERSION"),
+        pkg: pkg,
+        platform: "osx",
+        release_notes: { "en-US" => notes },
+        skip_screenshots: true,
+        submit_for_review: true,
+        automatic_release: true,
+        force: true,
+        run_precheck_before_submit: false,
+        submission_information: {
+          export_compliance_uses_encryption: false,
+          add_id_info_uses_idfa: false
+        }
+      )
+    else
+      upload_to_testflight(
+        api_key: api_key,
+        pkg: pkg,
+        app_platform: "osx",
+        changelog: notes
+      )
+    end
+  end
+end

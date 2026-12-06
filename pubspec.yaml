@@ -1,0 +1,95 @@
+name: orthodox_way
+description: "Orthodox Tradition — Russian Orthodox calendar, prayers, Bible and saints' lives (Flutter port of Православный календарь)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.4.2
+  sqflite_common_ffi: ^2.3.5
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  flutter_widget_from_html_core: ^0.16.0
+  shared_preferences: ^2.5.3
+  intl: ^0.20.2
+  url_launcher: ^6.3.2
+  # Keeps the screen awake (overrides the system dim/sleep timeout) while the app
+  # is in use, for the configurable "Screen" timeout — see lib/widgets/screen_wake.dart.
+  wakelock_plus: ^1.2.8
+  # The version shown on the About screen and the licenses page, read from the
+  # installed package — see lib/util/app_version.dart.
+  package_info_plus: ^10.2.2
+  sqflite_common_ffi_web: ^1.2.2
+  archive: ^4.7.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  # For faking url_launcher in tests (already present transitively).
+  url_launcher_platform_interface: ^2.3.2
+  plugin_platform_interface: ^2.1.8
+  # Packages the Windows release build as an .msix for the Microsoft Store.
+  msix: ^3.18.0
+
+# msix_config: identity_name and publisher MUST match Partner Center's "Product
+# identity" page for this app once it is reserved there (Apps and games >
+# Orthodox Tradition > Product management > Product identity). The publisher is the
+# Vandengrid account's; identity_name below is the expected value -- confirm it
+# against Partner Center before the first submission.
+msix_config:
+  display_name: Orthodox Tradition
+  publisher_display_name: Vandengrid
+  identity_name: Vandengrid.OrthodoxWay
+  publisher: CN=3D26730F-C1D5-46C5-9716-D58743AC51B8
+  msix_version: 1.0.0.0
+  logo_path: ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+  # Fully offline: no capabilities (no internetClient).
+  capabilities: ""
+  # Store submissions are signed by the Store itself, and CI cannot answer the
+  # "install this test certificate?" prompt.
+  install_certificate: false
+
+flutter:
+  uses-material-design: true
+
+  # Generate the AppLocalizations class from lib/l10n/*.arb (see l10n.yaml).
+  generate: true
+
+  assets:
+    - assets/db/calendar.db.gz
+    # The readings engine's tables, learned from the stored years by
+    # tool/lectionary/ — see lib/calendar/readings_engine.dart.
+    - assets/db/lectionary.json.gz
+    # Public-domain daily feast/saint icons (Wikimedia Commons). See
+    # THIRD-PARTY-LICENSES.txt; the per-file sourcing records are kept by the
+    # maintainers.
+    - assets/icons/
+    # Bundled so the Open Font License ships with the font it covers, and can be
+    # surfaced through the in-app license page (see main.dart).
+    - assets/fonts/PonomarUnicode-OFL.txt
+    # Shown on the in-app license page (see main.dart): the Apache License 2.0
+    # of the upstream content the database is derived from, and the list of
+    # every bundled third-party text, icon set and font.
+    - LICENSES/Apache-2.0.txt
+    - THIRD-PARTY-LICENSES.txt
+
+  fonts:
+    # Church Slavonic, with full titla and combining-accent support. Ponomar
+    # Unicode (SIL OFL 1.1, sci.ponomar.net) — used wherever cs content and its
+    # titles are rendered; see lib/widgets/html_view.dart.
+    #
+    # The upstream app's Canonic/Triodion/Orthodox faces were dropped: nothing
+    # references them (the DB HTML uses no `face=` attribute — verified) and their
+    # licensing was never confirmed. Ponomar supersedes them.
+    - family: Ponomar
+      fonts:
+        - asset: assets/fonts/PonomarUnicode.otf

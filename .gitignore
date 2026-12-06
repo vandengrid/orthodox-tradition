@@ -1,0 +1,64 @@
+# Local, per-developer tool settings
+.claude/settings.local.json
+
+# Research scratch: downloaded third-party source texts used to build the
+# bundled DB (prayer translations, etc.). Kept out of the repo — only the
+# derived DB rows and their provenance ship. See THIRD-PARTY-LICENSES.txt.
+/research/
+
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+.vscode/
+
+# Flutter/Dart/Pub related
+.fvm/
+# Generated localizations (gen_l10n; regenerated from lib/l10n/*.arb on build).
+lib/l10n/app_localizations*.dart
+test/failures/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Signing material never belongs in the repository
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision

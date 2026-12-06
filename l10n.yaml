@@ -1,0 +1,16 @@
+# Flutter localization generator config.
+#
+# Generic gen_l10n setup: message catalogues live as ARB files in lib/l10n,
+# with app_en.arb as the template (its keys + @-metadata define the API) and
+# one sibling app_<locale>.arb per supported language. `flutter gen-l10n`
+# (run automatically because pubspec sets `generate: true`) emits the
+# AppLocalizations class next to them. Adding a language is a new .arb file and
+# nothing else — the store-facing supported-locale list is derived from what is
+# present here.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# Non-nullable `AppLocalizations.of(context)`: every screen runs under
+# MaterialApp's delegates, so the lookup never legitimately returns null.
+nullable-getter: false

@@ -1,0 +1,259 @@
+Third-party components bundled in Orthodox Tradition.
+
+This file lists third-party assets that ship inside the built application and
+require attribution. Third-party Dart/Flutter packages are listed separately on
+Flutter's own license page, which the app opens from About > Licenses; that page
+also shows this file and the full Apache License 2.0 text. This file covers
+bundled assets that the package tooling does not track — the
+fonts under assets/fonts/, the daily icons under assets/icons/, and third-party
+text bundled inside the database
+(assets/db/calendar.db.gz). Per-prayer provenance is also stored in the database
+itself (the src_name / src_url / src_license / src_license_url columns on the
+prayers_en_* tables) and shown in the reader's info panel.
+
+------
+
+** Bundled database content (calendar, prayers, Bible, saints' lives, readings)
+   -- https://github.com/AlexandrKozlovskiy/OrthodoxCalendar
+
+«Православный календарь» (Orthodox Calendar), an Android app by Oleksandr
+Kotyuk. This project is a Flutter port; the bundled data in calendar.db.gz is
+derived from that app's content.
+
+Licensed under the Apache License, Version 2.0. The full licence text is in
+LICENSES/Apache-2.0.txt (also shown on the app's licenses page) and at
+https://www.apache.org/licenses/LICENSE-2.0
+
+The reader credits this source (and the Apache-2.0 licence) in its info panel for
+all content except the English prayers, which carry their own provenance (below).
+
+Modifications by Vandengrid LLC. The bundled database is a modified version of
+the upstream content. The changes are:
+  - English columns were added beside the Russian ones, with English
+    translations of the daily commemorations and of the notes on the readings;
+  - the Church Slavonic prayer texts were transcoded from the legacy UCS font
+    encoding to Unicode Church Slavonic;
+  - the links between prayers were rewritten from integer ids to universal
+    prayer uids;
+  - the World English Bible, Brenton/KJV and Jordanville tables were added
+    (each described in its own entry below);
+  - additional per-year calendar data was added.
+
+------
+
+** Daily feast/saint icons (assets/icons/) -- Wikimedia Commons, public domain
+
+The daily icons shown on the home screen are faithful photographic reproductions
+of public-domain Orthodox icons (mostly Russian recension), obtained from
+Wikimedia Commons. Only files in the public domain are bundled (PD-Art /
+PD-old-100 / PD-Russia-expired / CC0): a faithful reproduction of a two-
+dimensional public-domain artwork carries no new copyright (per Wikimedia
+Commons' PD-Art position). No attribution is legally required for public-domain
+material; provenance is recorded anyway. Each bundled icon carries, in
+lib/data/daily_icons.dart, its name, iconographer (where known — most are
+anonymous; the Annunciation is the Workshop of Andrei Rublev, 1408), era, and the
+URL of its Wikimedia Commons source page. The sourcing records and the
+per-file license verification are kept by the maintainers.
+
+------
+
+** English prayer texts (a partial set in prayers_en_pr) — public-domain
+   sources.
+
+English is a partial set: the prayer book shows only the prayers we have a
+faithful public-domain English text for, and prayers without one are simply not
+listed in English (no Russian fallback in the prayer book). Each English prayer
+is transcribed faithfully from its source — never machine-translated — and
+carries its own per-row provenance (the src_* columns), shown in the reader's
+info panel. All the works below were published before 1929, so their US copyright
+has expired and they are free to reproduce, including commercially, without
+restriction. See https://en.wikipedia.org/wiki/Public_domain.
+
+  - Isabel Florence Hapgood, "Service Book of the Holy Orthodox-Catholic
+    Apostolic Church" (Boston; New York: Houghton, Mifflin and Company, 1906) —
+    https://archive.org/details/servicebookofhol00orth_0
+
+    The common prayers: the Creed, the Lord's Prayer, "O Heavenly King" and the
+    Prayer of St Ephraim. (The psalms in the English prayer book, Psalms 26, 50
+    and 90, are from the World English Bible; see its entry below.)
+
+  - Nicolas Orloff (tr.), "Horologion, a primer for elementary village schools"
+    (London: J. Davy & Sons, 1897) —
+    https://catalog.hathitrust.org/Record/100836770
+
+    The morning and evening prayer rules — the private rule, with the prayers of
+    Ss Macarius the Great, Basil the Great, Antioch and John Chrysostom, the
+    Guardian Angel and the Theotokos. Orloff's 1897 imperial commemorations (the
+    ruler and the reigning house) are rendered in modern-neutral standard wording
+    ("Orthodox Christians", "our country, its authorities and armed forces"), and
+    the imperial name-list and the printing colophon are omitted; everything else
+    is reproduced faithfully. The daily services (the Six Psalms, the Hours, the
+    Typika, and the ordinaries — Matins, Vespers, Great Compline, the Daily
+    Midnight Office) are from the same Horologion, handled the same way.
+
+  - Nicolas Orloff (tr.), "Octoechos, or The Book of Eight Tones" (London:
+    J. Davy & Sons, 1898) — https://catalog.hathitrust.org/Record/000655317
+
+    The resurrectional troparia and kontakia of the eight Sunday tones,
+    reproduced faithfully (no imperial content).
+
+  - Nicolas Orloff (tr.), "The General Menaion" (London: J. Davy & Sons, 1899)
+    — https://catalog.hathitrust.org/Record/100807562
+
+    The common troparion, kontakion and magnification for twenty-four categories
+    of saints (a prophet, an apostle, a martyr, a hierarch, a venerable one, the
+    unmercenaries, and the like), reproduced faithfully. No imperial content
+    enters these units; the source's imperial petitions appear only in the
+    stichera and canons, which are not included.
+
+------
+
+** English Bible text (bible_en / bible_book_en) — the World English Bible with
+   Deuterocanon.
+
+The World English Bible (WEB) is in the Public Domain. "World English Bible" is
+a trademark of eBible.org; the text bundled here is reproduced verbatim (not
+modified), so it is identified by that name.
+
+  - The World English Bible with Deuterocanon/Apocrypha — https://ebible.org/eng-web/
+    Public domain. See https://worldenglish.bible/ .
+
+    Reproduced verbatim from the ebible.org verse-per-line edition, with the
+    Orthodox canon: the Septuagint Greek Esther and Daniel, Psalm 151, and the
+    deuterocanonical books. The text is unchanged; the only editorial change is
+    that the Psalter is renumbered from the translation's Masoretic numbering to
+    the Septuagint numbering used by the Orthodox Church (so the Miserere is
+    Psalm 50, matching the Synodal), with each renumbered psalm noting its
+    original WEB number. The World English Bible's selected psalms (26, 50, 90)
+    are also used for the English prayer book's "Selected Psalms" and the morning
+    rule's Psalm 50. Shown when the "World English Bible" translation option is
+    selected.
+
+------
+
+** English Bible text (bible_bk / bible_book_bk) — Brenton's Septuagint with
+   the King James Version.
+
+  - Sir Lancelot Charles Lee Brenton (tr.), "The Septuagint Version of the Old
+    Testament" (London: Samuel Bagster & Sons, 1844), with the Apocrypha of the
+    1851 edition — https://ebible.org/eng-Brenton/
+    Public domain. The Apocrypha of that edition (Tobit, Judith, Wisdom, Sirach,
+    Baruch, 1-2 Maccabees, 1 Esdras, Susanna, Bel) is the King James text.
+
+  - The King James (Authorized) Version, 1611, in the standard text of 1769, with
+    the Apocrypha — https://ebible.org/eng-kjv/
+    The New Testament and 2 Esdras are taken from it. Public domain everywhere
+    except the United Kingdom, where the Crown holds perpetual rights to it.
+
+    The texts are arranged onto the Russian Synodal books and chapters (built by
+    tool/import_bible_brenton_kjv.py); every arrangement is disclosed in the
+    reader's info panel.
+
+------
+
+** English prayer texts (prayers_jv_pr / prayers_jv_ak) — the Jordanville
+   prayer book.
+
+The morning and evening prayers, the prayers of preparation for and
+thanksgiving after Holy Communion, the parish's three canons and two akathists
+are the English texts of the Jordanville prayer book as published in the
+library of St. Mary of Egypt Orthodox Church (Russian Orthodox Church Outside
+Russia), Roswell, Georgia — https://www.stmaryofegypt.org/library — and are used
+with permission. Each text cites its source in the reader, with any difference
+from the Russian prayer book disclosed there.
+
+------
+
+** Ponomar Unicode; version 2025 -- https://github.com/typiconman/fonts-cu
+Copyright 2013-2025 Aleksandr Andreev, Nikita Simmons and others (https://sci.ponomar.net/).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
