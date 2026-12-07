@@ -27,3 +27,5 @@ MADE TO STAY OUT OF THE WAY
 • The source of every text is shown in the app
 
 Orthodox Tradition follows the calendar of the Russian Orthodox Church.
+
+Orthodox Tradition is open source under the MIT License. The source code is available at https://github.com/vandengrid/orthodox-tradition
