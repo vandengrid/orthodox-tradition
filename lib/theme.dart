@@ -250,6 +250,10 @@ ThemeData buildTheme(Brightness brightness) {
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
+    // The bundled Roboto (pubspec.yaml) on every platform, instead of each
+    // system's own UI font, so the app and its store screenshots look the same
+    // everywhere. Church Slavonic still sets Ponomar explicitly.
+    fontFamily: 'Roboto',
     scaffoldBackgroundColor: scheme.surface,
     // Derived from `scheme` on purpose: the default resolution would do the
     // same, but stating it keeps the text colour visible in this file.

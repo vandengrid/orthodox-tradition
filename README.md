@@ -1,4 +1,41 @@
-# Orthodox Tradition (Православная Традиция)
+<p align="center">
+  <img src="docs/app-icon.png" width="112" height="112" alt="Orthodox Tradition app icon">
+</p>
+
+<h1 align="center">Orthodox Tradition</h1>
+
+<p align="center">
+  <b>Православная Традиция</b><br>
+  The Orthodox calendar, the day's readings, a prayer book and the Bible —<br>
+  in English and Russian, fully offline. Free, no ads, no account.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6843519869"><img src="docs/badges/app-store.svg" height="52" alt="Download on the App Store"></a>
+  &nbsp;
+  <a href="https://play.google.com/store/apps/details?id=com.vandengrid.orthodox_way"><img src="docs/badges/google-play.png" height="52" alt="Get it on Google Play"></a>
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6843519869?platform=mac"><img src="docs/badges/mac-app-store.svg" height="52" alt="Download on the Mac App Store"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9PNCNSFT9L2V?mode=direct"><img src="docs/badges/microsoft-store.svg" height="52" alt="Get it from Microsoft"></a>
+  &nbsp;
+  <a href="https://tradition.vandengrid.com"><img src="docs/badges/web.svg" height="52" alt="Open in your browser"></a>
+</p>
+
+<p align="center">
+  <sub>iPhone &amp; iPad · Android · Mac · Windows · any modern browser</sub>
+</p>
+
+<p align="center">
+  <img src="store-screenshots/android/en/1-day.png" width="180" alt="The day: saints, feasts, the fast and the readings">
+  <img src="store-screenshots/android/en/2-icon.png" width="180" alt="The icon of the day">
+  <img src="store-screenshots/android/en/3-month.png" width="180" alt="The month view">
+  <img src="store-screenshots/android/en/4-prayers.png" width="180" alt="Morning prayers">
+</p>
+
+## About
 
 An **offline** Orthodox companion in Russian and English: the full calendar of
 feasts, fasts and saints of the Orthodox Church with the day's Scripture
@@ -27,11 +64,11 @@ needs no permissions — it works the same with no signal as at a desk.
 - **Two languages** — Russian and English interface; the prayer book and Bible
   languages are chosen separately.
 
-## Platforms
+## Building from source
 
-Android, iOS, Windows, macOS and the web (<https://tradition.vandengrid.com>). On the
-web the database runs in SQLite compiled to WebAssembly and is kept in the
-browser's storage after the first visit.
+One Flutter codebase for Android, iOS, macOS, Windows and the web. On the web the
+database runs in SQLite compiled to WebAssembly and is kept in the browser's
+storage after the first visit.
 
 ```bash
 flutter pub get
@@ -65,7 +102,8 @@ flutter test
   Orthodox Church, Roswell, Georgia (<https://www.stmaryofegypt.org/library>).
 - Icons of the day: public-domain photographs of Orthodox icons from Wikimedia
   Commons; each icon cites its source in the app.
-- Church Slavonic is set in Ponomar Unicode (SIL Open Font License 1.1).
+- Church Slavonic is set in Ponomar Unicode, and everything else in Roboto
+  (both SIL Open Font License 1.1).
 
 The reader's info panel shows the source of every translation and prayer, and
 discloses any arrangement or edit. See [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
@@ -77,7 +115,7 @@ content keeps its own terms, listed in
 [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt): the calendar, prayers,
 Bible and saints' lives derived from «Православный календарь» stay under the
 Apache License 2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)), the
-Church Slavonic font under the SIL Open Font License, and the other texts are
+fonts (Ponomar Unicode and Roboto) under the SIL Open Font License, and the other texts are
 public domain or cited to their source.
 
 ## Not ported

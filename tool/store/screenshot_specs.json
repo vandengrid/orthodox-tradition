@@ -1,10 +1,10 @@
 {
   "$comment": "Orthodox Tradition's store screenshot sizes: the mandatory/sharpest size per store slot, as in Vandengrid's shared screenshot_maker spec (re-verify against each store's current docs before a submission). The capture tool writes <platform>/shot.png; tool/store/make_store_screenshots.ps1 files it as store-screenshots/<platform>/<lang>/<n>-<shot>.png.",
   "presets": [
-    { "platform": "windows",    "name": "shot", "width": 1920, "height": 1080, "orientation": "landscape", "note": "Microsoft Store, desktop" },
-    { "platform": "android",    "name": "shot", "width": 1080, "height": 1920, "orientation": "portrait",  "note": "Google Play, phone" },
-    { "platform": "ios-iphone", "name": "shot", "width": 1320, "height": 2868, "orientation": "portrait",  "note": "App Store, iPhone 6.9in (mandatory; smaller sizes are scaled from it)" },
-    { "platform": "ios-ipad",   "name": "shot", "width": 2064, "height": 2752, "orientation": "portrait",  "note": "App Store, iPad 13in (mandatory; smaller sizes are scaled from it)" },
-    { "platform": "macos",      "name": "shot", "width": 2880, "height": 1800, "orientation": "landscape", "note": "Mac App Store, 16:10" }
+    { "platform": "windows",    "name": "shot", "width": 2000, "height": 1800, "logical_width": 1000, "orientation": "landscape", "note": "Microsoft Store, desktop: the app's own 1000x900 window (windows/runner/main.cpp) at 2x; the Store takes any aspect from 1366x768 up" },
+    { "platform": "android",    "name": "shot", "width": 1080, "height": 2316, "logical_width": 384, "inset_top": 33.42, "inset_bottom": 14.93, "orientation": "portrait",  "note": "Google Play, phone: a Galaxy S23 Ultra screen exactly (1080x2316 px at 450 dpi = 384 dp wide; status bar 94 px, gesture bar 42 px, read from the device). Play accepts up to 2.3:1; only 9:16 shots count towards Play's recommendations" },
+    { "platform": "ios-iphone", "name": "shot", "width": 1320, "height": 2868, "logical_width": 384, "inset_top": 54.1, "inset_bottom": 29.67, "orientation": "portrait",  "note": "App Store, iPhone 6.9in (mandatory; smaller sizes are scaled from it). Laid out 384 wide, like the Android reference (a Galaxy S23 Ultra), so the text reads the same size on both phones; the Pro Max's native 440 pt made it look much smaller. Safe area 62/34 pt scaled by 384/440" },
+    { "platform": "ios-ipad",   "name": "shot", "width": 2064, "height": 2752, "logical_width": 1032, "inset_top": 24, "inset_bottom": 20, "orientation": "portrait",  "note": "App Store, iPad 13in (mandatory; smaller sizes are scaled from it): an iPad Pro 13in at 2x, 1032x1376 pt, status bar 24 pt / home indicator 20 pt" },
+    { "platform": "macos",      "name": "shot", "width": 2880, "height": 1800, "logical_width": 1440, "orientation": "landscape", "note": "Mac App Store, 16:10 (Apple takes only exact 16:10 sizes); laid out 1440 pt wide like a Retina MacBook at 2x" }
   ]
 }

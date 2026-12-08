@@ -12,6 +12,7 @@ import 'theme_controller.dart';
 import 'util/app_version.dart';
 import 'util/demo.dart';
 import 'widgets/back_gesture.dart';
+import 'widgets/demo_zoom.dart';
 import 'widgets/orthodox_cross.dart';
 import 'widgets/screen_wake.dart';
 
@@ -29,8 +30,8 @@ const _upstreamContentUrl =
 /// license page (`showLicensePage`, opened from О программе → Лицензии), beside
 /// the Dart/Flutter package licences the tooling collects by itself:
 ///
-/// - the Open Font License of the bundled Church Slavonic font, as OFL
-///   attribution asks;
+/// - the Open Font Licenses of the bundled fonts (Ponomar for Church Slavonic,
+///   Roboto for everything else), as OFL attribution asks;
 /// - the Apache License 2.0 of the upstream «Православный календарь» content
 ///   the database is derived from (Apache-2.0 §4(a) asks for a copy of the
 ///   licence with every redistribution, and §4(b) for a notice of changes —
@@ -42,6 +43,9 @@ void registerBundledLicenses() {
     final ofl =
         await rootBundle.loadString('assets/fonts/PonomarUnicode-OFL.txt');
     yield LicenseEntryWithLineBreaks(const ['Ponomar Unicode'], ofl);
+
+    final robotoOfl = await rootBundle.loadString('assets/fonts/Roboto-OFL.txt');
+    yield LicenseEntryWithLineBreaks(const ['Roboto'], robotoOfl);
 
     final apache = await rootBundle.loadString('LICENSES/Apache-2.0.txt');
     yield LicenseEntryWithLineBreaks(
@@ -89,10 +93,13 @@ class OrthodoxWayApp extends StatelessWidget {
         // Wraps the navigator, so the mouse back button works on every screen,
         // and the whole tree in ScreenAwake, which applies the "Screen" timeout
         // (keeping the display on) from any interaction anywhere in the app.
-        builder: (context, child) => ScreenAwake(
-          child: BackButtonListenerRegion(
-            navigatorKey: appNavigatorKey,
-            child: child ?? const SizedBox(),
+        // DemoZoom only acts in store-screenshot builds (lib/util/demo.dart).
+        builder: (context, child) => DemoZoom(
+          child: ScreenAwake(
+            child: BackButtonListenerRegion(
+              navigatorKey: appNavigatorKey,
+              child: child ?? const SizedBox(),
+            ),
           ),
         ),
         home: const _Bootstrap(),

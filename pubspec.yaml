@@ -51,7 +51,11 @@ msix_config:
   identity_name: Vandengrid.OrthodoxWay
   publisher: CN=3D26730F-C1D5-46C5-9716-D58743AC51B8
   msix_version: 1.0.0.0
-  logo_path: ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+  # Same design as windows/runner/resources/app_icon.ico (tool/store/make_msix_logo.py).
+  # trim_logo off: the default trim cuts the white margin away and the cross then
+  # touches the edges of every Start, taskbar and Store icon.
+  logo_path: windows/runner/resources/msix_logo.png
+  trim_logo: false
   # Fully offline: no capabilities (no internetClient).
   capabilities: ""
   # Store submissions are signed by the Store itself, and CI cannot answer the
@@ -76,6 +80,7 @@ flutter:
     # Bundled so the Open Font License ships with the font it covers, and can be
     # surfaced through the in-app license page (see main.dart).
     - assets/fonts/PonomarUnicode-OFL.txt
+    - assets/fonts/Roboto-OFL.txt
     # Shown on the in-app license page (see main.dart): the Apache License 2.0
     # of the upstream content the database is derived from, and the list of
     # every bundled third-party text, icon set and font.
@@ -93,3 +98,22 @@ flutter:
     - family: Ponomar
       fonts:
         - asset: assets/fonts/PonomarUnicode.otf
+    # The interface and Russian/English text font on every platform, so the app
+    # (and its store screenshots, made on Windows) look the same on Android,
+    # iOS, macOS, Windows and the web. Roboto 3.016, the Android static set of
+    # googlefonts/roboto-3-classic (SIL OFL 1.1; licence in Roboto-OFL.txt).
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Roboto-BoldItalic.ttf
+          weight: 700
+          style: italic

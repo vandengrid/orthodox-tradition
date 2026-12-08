@@ -26,15 +26,25 @@
 .PARAMETER Shots
   Which shots to capture.
 
+.PARAMETER Platforms
+  Which presets of screenshot_specs.json to capture (all by default), e.g. -Platforms windows.
+
+  Each preset's "logical_width" (a real device's width in dp/pt, or the desktop window's) and its
+  optional "inset_top"/"inset_bottom" (status bar, gesture bar) go to the build as DEMO_WIDTHS, so
+  that capture is laid out exactly as on that device (lib/widgets/demo_zoom.dart) instead of at
+  the capturing monitor's scale. Presets taller than the monitor fail (-NoUpscale): rotate the 4K
+  monitor to portrait for the phone and tablet presets.
+
 .EXAMPLE
   .\tool\store\make_store_screenshots.ps1 -ScreenshotToolDir <path to screenshot_maker>
 #>
 param(
     [string]$ScreenshotToolDir = $env:VANDENGRID_SCREENSHOT_TOOLS,
-    [string]$Date = '2026-11-04',
+    [string]$Date = '2027-02-06',
     [string]$Theme = 'dark',
     [string[]]$Languages = @('ru', 'en'),
-    [string[]]$Shots = @('day', 'icon', 'month', 'prayers')
+    [string[]]$Shots = @('day', 'icon', 'month', 'prayers'),
+    [string[]]$Platforms = @()
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,6 +56,28 @@ if (-not $ScreenshotToolDir) {
 }
 $captureScript = Join-Path $ScreenshotToolDir 'capture_screenshots.ps1'
 if (-not (Test-Path $captureScript)) { throw "Can't find capture_screenshots.ps1 in '$ScreenshotToolDir'." }
+
+if ($Platforms.Count -gt 0) {
+    # A filtered copy of the spec, so only the requested presets are captured and filed.
+    $spec = Get-Content $specFile -Raw | ConvertFrom-Json
+    $spec.presets = @($spec.presets | Where-Object { $Platforms -contains $_.platform })
+    if ($spec.presets.Count -eq 0) { throw "No presets match: $($Platforms -join ', ')" }
+    $specFile = Join-Path $env:TEMP 'orthodox-tradition-screenshot-specs.json'
+    $spec | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 $specFile
+}
+
+# "<w>x<h>:<logical width>[:<top>:<bottom>],..." for every preset that names its device's
+# logical width (invariant culture: the decimals must use '.').
+$inv = [System.Globalization.CultureInfo]::InvariantCulture
+$demoWidths = ((Get-Content $specFile -Raw | ConvertFrom-Json).presets |
+    Where-Object { $_.logical_width } |
+    ForEach-Object {
+        $entry = [string]::Format($inv, '{0}x{1}:{2}', $_.width, $_.height, $_.logical_width)
+        if ($null -ne $_.inset_top -or $null -ne $_.inset_bottom) {
+            $entry += [string]::Format($inv, ':{0}:{1}', [double]$_.inset_top, [double]$_.inset_bottom)
+        }
+        $entry
+    }) -join ','
 
 $order = @{ day = 1; icon = 2; month = 3; prayers = 4 }
 $outRoot = Join-Path $repoRoot 'store-screenshots'
@@ -62,7 +94,8 @@ foreach ($lang in $Languages) {
                 --dart-define=DEMO_SCREEN=$shot `
                 --dart-define=DEMO_DATE=$Date `
                 --dart-define=DEMO_LANG=$lang `
-                --dart-define=DEMO_THEME=$Theme
+                --dart-define=DEMO_THEME=$Theme `
+                --dart-define=DEMO_WIDTHS=$demoWidths
             if ($LASTEXITCODE -ne 0) { throw "flutter build failed ($lang/$shot)" }
         } finally {
             Pop-Location
@@ -70,7 +103,10 @@ foreach ($lang in $Languages) {
 
         if (Test-Path $staging) { Remove-Item -Recurse -Force $staging }
         # Long enough for the first-launch database inflate, the day's data and any dialog/route.
-        & $captureScript -ExePath $exePath -SpecFile $specFile -OutputDir $staging -StartupWaitSeconds 12
+        # -NoUpscale: a shrunk window would be laid out at the wrong size (DEMO_WIDTHS matches the
+        # exact pixel size) and then blurred by the upscale; such a preset fails below instead.
+        # Tall phone/tablet presets need the 4K monitor rotated to portrait.
+        & $captureScript -ExePath $exePath -SpecFile $specFile -OutputDir $staging -StartupWaitSeconds 12 -NoUpscale
         Get-Process -Name orthodox_way -ErrorAction SilentlyContinue | Stop-Process -Force
 
         foreach ($platform in ((Get-Content $specFile -Raw | ConvertFrom-Json).presets.platform)) {
