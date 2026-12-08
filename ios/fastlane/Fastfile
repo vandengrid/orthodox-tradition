@@ -2,6 +2,15 @@
 # the workflow's environment ("app-store" GitHub Environment), nothing is stored here.
 default_platform(:ios)
 
+# Every App Store locale needs its own "What's New" on an update: en-US from
+# NOTES_PATH, and ru from the ru-RU.txt beside it when the release has one.
+def release_notes_by_locale(notes_path)
+  notes = { "en-US" => File.read(notes_path).strip }
+  ru = notes_path.sub("en-US.txt", "ru-RU.txt")
+  notes["ru"] = File.read(ru).strip if ru != notes_path && File.exist?(ru)
+  notes
+end
+
 platform :ios do
   desc "Sign and upload the build; once the app is live, submit it for review"
   lane :release do
@@ -52,7 +61,7 @@ platform :ios do
         app_version: ENV.fetch("APP_VERSION"),
         ipa: lane_context[SharedValues::IPA_OUTPUT_PATH],
         platform: "ios",
-        release_notes: { "en-US" => notes },
+        release_notes: release_notes_by_locale(ENV.fetch("NOTES_PATH")),
         skip_screenshots: true,
         submit_for_review: true,
         automatic_release: true,
@@ -137,7 +146,7 @@ platform :ios do
         app_version: ENV.fetch("APP_VERSION"),
         pkg: pkg,
         platform: "osx",
-        release_notes: { "en-US" => notes },
+        release_notes: release_notes_by_locale(ENV.fetch("NOTES_PATH")),
         skip_screenshots: true,
         submit_for_review: true,
         automatic_release: true,

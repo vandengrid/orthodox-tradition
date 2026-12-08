@@ -76,6 +76,14 @@ jobs:
           mkdir -p whatsnew
           tr -d '\r' < "$NOTES" > whatsnew/whatsnew-en-US
           echo "Release notes ($LEN chars):"; cat whatsnew/whatsnew-en-US
+          # The Russian listing gets its own notes when the release has them.
+          RU="release-notes/${{ steps.ver.outputs.version }}/ru-RU.txt"
+          if [ -s "$RU" ]; then
+            RULEN=$(tr -d '\r' < "$RU" | wc -m)
+            if [ "$RULEN" -gt 500 ]; then echo "$RU is $RULEN characters; Google Play allows 500."; exit 1; fi
+            tr -d '\r' < "$RU" > whatsnew/whatsnew-ru-RU
+            echo "Russian release notes ($RULEN chars):"; cat whatsnew/whatsnew-ru-RU
+          fi
 
       - name: Restore the Vandengrid upload keystore
         run: |

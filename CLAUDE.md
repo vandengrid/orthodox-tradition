@@ -572,6 +572,14 @@ package — the generic, store-portable choice.
   and the store screenshots (made on Windows) could not match a phone. Its OFL is
   `assets/fonts/Roboto-OFL.txt`, registered beside Ponomar's and listed in
   THIRD-PARTY-LICENSES.txt.
+- **Text is 15% larger on iPhones**
+  ([lib/widgets/phone_text_scale.dart](lib/widgets/phone_text_scale.dart),
+  `kIPhoneTextScale`). Font sizes are logical units, and an iPhone's point is
+  physically smaller than an Android phone's dp (~153 pt/in on an iPhone 15 or
+  Pro Max against ~133 dp/in on a Galaxy S23 Ultra), so the same text was
+  visibly smaller on an iPhone. The scale multiplies the user's own text-size
+  setting; iPads (~132 pt/in), Android and desktop are untouched, and only text
+  grows, not icons or spacing. Guarded by `test/phone_text_scale_test.dart`.
 - **Church Slavonic is stored as Unicode (db v105+).** Upstream ships the cs
   prayer text in the *legacy Canonic (UCS) font encoding* — glyphs hacked onto
   ASCII/digits/`™` (e.g. `Мlтвы ќтрєнніz`), which only render in that specific

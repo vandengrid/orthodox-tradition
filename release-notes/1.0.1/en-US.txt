@@ -1,0 +1,1 @@
+Version 1.0.1: larger, more comfortable text on iPhone. One font, Roboto, on every device, so the stress marks in the prayers sit where they belong. About now links to the app for your other devices. On the web, the mouse back button goes back one screen, not two. Neater icons on Windows.

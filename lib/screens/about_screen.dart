@@ -11,6 +11,9 @@ import '../widgets/orthodox_cross.dart';
 /// Source of the original Android application this port is based on.
 const _upstreamUrl = 'https://github.com/AlexandrKozlovskiy/OrthodoxCalendar';
 
+/// The app's page on the Vandengrid site: every store badge and the web version.
+const _storesUrl = 'https://vandengrid.com/portfolio/tradition';
+
 /// The publisher line, shown on this page and on the licenses page.
 const kAppLegalese = '© 2026 Vandengrid LLC';
 
@@ -106,7 +109,12 @@ class AboutScreen extends StatelessWidget {
             title: Text(l10n.aboutFlutterPort),
             subtitle: Text(l10n.aboutPortNote),
           ),
-          const _UpstreamLink(),
+          _ExternalLink(
+            title: l10n.aboutStoresTitle,
+            note: l10n.aboutStoresNote,
+            url: _storesUrl,
+          ),
+          _ExternalLink(title: l10n.aboutSourceTitle, url: _upstreamUrl),
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.aboutLicenses),
@@ -238,27 +246,34 @@ class _Feature extends StatelessWidget {
   }
 }
 
-/// Link out to the original project's source.
+/// A link out of the app: the app's page with every store and the web version,
+/// or the original project's source.
 ///
 /// An outward-facing action, so it is explicit about leaving:
 /// the URL is shown in full and the trailing glyph says "opens elsewhere". If no
 /// browser answers — plausible on a device kept offline — the address is copied
 /// to the clipboard instead of failing silently.
-class _UpstreamLink extends StatelessWidget {
-  const _UpstreamLink();
+class _ExternalLink extends StatelessWidget {
+  final String title;
+
+  /// An optional line above the URL saying what is there.
+  final String? note;
+  final String url;
+
+  const _ExternalLink({required this.title, this.note, required this.url});
 
   Future<void> _open(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     final copiedMessage = AppLocalizations.of(context).linkCopied;
     var opened = false;
     try {
-      opened = await launchUrl(Uri.parse(_upstreamUrl),
+      opened = await launchUrl(Uri.parse(url),
           mode: LaunchMode.externalApplication);
     } catch (_) {
       opened = false;
     }
     if (opened) return;
-    await Clipboard.setData(const ClipboardData(text: _upstreamUrl));
+    await Clipboard.setData(ClipboardData(text: url));
     messenger.showSnackBar(
       SnackBar(content: Text(copiedMessage)),
     );
@@ -266,14 +281,14 @@ class _UpstreamLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final small = Theme.of(context)
+        .textTheme
+        .bodySmall
+        ?.copyWith(color: emphasisColor(context));
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(AppLocalizations.of(context).aboutSourceTitle),
-      subtitle: Text(_upstreamUrl,
-          style: Theme.of(context)
-              .textTheme
-              .bodySmall
-              ?.copyWith(color: emphasisColor(context))),
+      title: Text(title),
+      subtitle: Text(note == null ? url : '$note\n$url', style: small),
       trailing: Icon(Icons.open_in_new, size: 18, color: emphasisColor(context)),
       onTap: () => _open(context),
     );

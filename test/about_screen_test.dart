@@ -14,6 +14,7 @@ import 'package:orthodox_way/util/app_version.dart';
 import 'support/l10n.dart';
 
 const _upstreamUrl = 'https://github.com/AlexandrKozlovskiy/OrthodoxCalendar';
+const _storesUrl = 'https://vandengrid.com/portfolio/tradition';
 
 /// Phone *width*, so the layout is the narrow one, with a viewport tall enough
 /// to build the whole page.
@@ -133,6 +134,17 @@ void main() {
     await _pump(tester);
     expect(find.textContaining('Котюк'), findsOneWidget);
     expect(find.text(_upstreamUrl), findsOneWidget);
+  });
+
+  testWidgets('links to the app on other devices, above the source link',
+      (tester) async {
+    await _pump(tester);
+    expect(find.textContaining('на других устройствах'), findsOneWidget);
+    final stores = find.textContaining(_storesUrl);
+    expect(stores, findsOneWidget);
+    // Above the original app's source link, as asked.
+    expect(tester.getTopLeft(stores).dy,
+        lessThan(tester.getTopLeft(find.text(_upstreamUrl)).dy));
   });
 
   testWidgets('the page fits a phone width without overflowing',

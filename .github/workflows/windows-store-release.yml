@@ -126,6 +126,10 @@ jobs:
           import json, os, urllib.parse, urllib.request
           env = os.environ
           notes = open(env["NOTES_PATH"], encoding="utf-8").read().replace("\r", "").strip()
+          # The Russian listing gets its own notes when the release has them.
+          ru_path = env["NOTES_PATH"].replace("en-US.txt", "ru-RU.txt")
+          notes_ru = (open(ru_path, encoding="utf-8").read().replace("\r", "").strip()
+                      if os.path.exists(ru_path) else notes)
           token = json.loads(urllib.request.urlopen(
               f"https://login.microsoftonline.com/{env['TENANT']}/oauth2/token",
               urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": env["CLIENT_ID"],
@@ -142,7 +146,8 @@ jobs:
               raise SystemExit("No draft submission found -- the upload step should have left one.")
           sub = call("GET", f"/submissions/{pending}")
           for lang, listing in sub.get("listings", {}).items():
-              listing.setdefault("baseListing", {})["releaseNotes"] = notes
+              listing.setdefault("baseListing", {})["releaseNotes"] = (
+                  notes_ru if lang.lower().startswith("ru") else notes)
               print(f"{lang}: release notes set")
           call("PUT", f"/submissions/{pending}", sub)
 

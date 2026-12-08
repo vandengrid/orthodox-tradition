@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -14,6 +15,11 @@ import 'package:flutter/material.dart';
 /// routing)` — `routing` is the [Navigator] and `context` is its ancestor). So
 /// `Navigator.maybeOf(context)` returns null here, and the first version of this
 /// widget silently did nothing on every click.
+///
+/// Not on the web: there the browser already turns the mouse back button into
+/// a history back, which Flutter delivers to the [Navigator] as a pop. Popping
+/// here as well went back two screens per click (from a Bible chapter straight
+/// past the chapter list to the main screen).
 class BackButtonListenerRegion extends StatelessWidget {
   /// The key given to [MaterialApp.navigatorKey].
   final GlobalKey<NavigatorState> navigatorKey;
@@ -28,6 +34,7 @@ class BackButtonListenerRegion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) return child;
     return Listener(
       // Down rather than up: the down event is the one carrying the button mask,
       // and pairing press with release would lose the gesture if the pointer

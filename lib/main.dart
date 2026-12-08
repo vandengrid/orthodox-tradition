@@ -14,6 +14,7 @@ import 'util/demo.dart';
 import 'widgets/back_gesture.dart';
 import 'widgets/demo_zoom.dart';
 import 'widgets/orthodox_cross.dart';
+import 'widgets/phone_text_scale.dart';
 import 'widgets/screen_wake.dart';
 
 void main() {
@@ -94,11 +95,14 @@ class OrthodoxWayApp extends StatelessWidget {
         // and the whole tree in ScreenAwake, which applies the "Screen" timeout
         // (keeping the display on) from any interaction anywhere in the app.
         // DemoZoom only acts in store-screenshot builds (lib/util/demo.dart).
+        // PhoneTextScale only acts on iPhones (lib/widgets/phone_text_scale.dart).
         builder: (context, child) => DemoZoom(
-          child: ScreenAwake(
-            child: BackButtonListenerRegion(
-              navigatorKey: appNavigatorKey,
-              child: child ?? const SizedBox(),
+          child: PhoneTextScale(
+            child: ScreenAwake(
+              child: BackButtonListenerRegion(
+                navigatorKey: appNavigatorKey,
+                child: child ?? const SizedBox(),
+              ),
             ),
           ),
         ),
