@@ -12,12 +12,18 @@ on:
       version:
         description: 'Version to release, X.Y.Z (the GitHub Release v<version> gets the .ipa)'
         required: true
+      platforms:
+        description: 'Which apps to build: both, ios or macos (Apple refuses a new version while the previous one of that platform is still in review)'
+        type: choice
+        options: [both, ios, macos]
+        default: both
 
 permissions:
   contents: write # attach the .ipa to the GitHub Release
 
 jobs:
   build-and-publish:
+    if: github.event_name != 'workflow_dispatch' || inputs.platforms != 'macos'
     runs-on: macos-latest
     # Secrets/vars live in the "app-store" environment -- see .github/init_gh.sh.
     environment: app-store
@@ -115,6 +121,7 @@ jobs:
 
   # The native macOS app: same bundle ID, same switches, same notes.
   macos:
+    if: github.event_name != 'workflow_dispatch' || inputs.platforms != 'ios'
     runs-on: macos-latest
     environment: app-store
 

@@ -1,0 +1,1 @@
+Version 1.0.2: new App Store screenshots. The app itself is the same as 1.0.1: larger, more comfortable text on iPhone, one font, Roboto, with the stress marks in the prayers where they belong, and a link in About to the app for your other devices.
