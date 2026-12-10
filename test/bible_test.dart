@@ -48,10 +48,14 @@ void main() {
       expect(names.indexOf('Jude'), lessThan(names.indexOf('Romans')));
       // The Letter of Jeremiah sits just before Baruch (as in the Synodal).
       expect(names.indexOf('Letter of Jeremiah') + 1, names.indexOf('Baruch'));
-      // The two books beyond the Russian canon are placed after Revelation.
+      // Revelation closes the list; the two books beyond the Russian canon sit
+      // in the Old Testament: the Prayer of Manasseh after 2 Chronicles (where
+      // the Synodal prints it), 4 Maccabees after 3 Maccabees.
+      expect(names.last, 'Revelation');
       expect(names.indexOf('Prayer of Manasseh'),
-          greaterThan(names.indexOf('Revelation')));
-      expect(names.indexOf('4 Maccabees'), greaterThan(names.indexOf('Revelation')));
+          names.indexOf('2 Chronicles') + 1);
+      expect(names.indexOf('4 Maccabees'), names.indexOf('3 Maccabees') + 1);
+      expect(names.indexOf('4 Maccabees'), lessThan(names.indexOf('Matthew')));
     });
 
     test('lines up 1:1 with the Synodal — same id and chapter count per book',

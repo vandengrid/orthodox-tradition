@@ -218,7 +218,10 @@ package — the generic, store-portable choice.
     Russian Synodal book order so each WEB book shares its Synodal `_id`** (db
     v128): the Slavonic order (Catholic Epistles before St Paul), the Letter of
     Jeremiah split out of Baruch as its own book, and the two books the Synodal
-    lacks (Prayer of Manasseh, 4 Maccabees) placed after Revelation. Its
+    lacks (Prayer of Manasseh, 4 Maccabees) given ids 78 and 79 after Revelation.
+    The book list does not show them there: `bibleBooks` lists the Prayer of
+    Manasseh after 2 Chronicles (the Synodal prints it at the end of 2 Chronicles
+    36) and 4 Maccabees after 3 Maccabees (`_bibleListedAfter`). Its
     **Psalter is renumbered from Masoretic to the Septuagint/Orthodox numbering**
     (Miserere = Ps 50, matching the Synodal; four seams merge/split — LXX 9 = MT
     9+10, LXX 113 = MT 114+115, MT 116 → LXX 114+115, MT 147 → LXX 146+147). The

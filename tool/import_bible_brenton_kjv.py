@@ -38,7 +38,8 @@ panel, bibleSource('brenton_kjv')):
   * Susanna and Bel become Daniel 13 and 14, as in the Synodal.
   * 2 Esdras (Synodal "3 Ezra"), which the Septuagint lacks, comes from the KJV
     Apocrypha. New Testament from the KJV, in the Slavonic book order.
-  * The Prayer of Manasseh and 4 Maccabees (Brenton) follow Revelation.
+  * The Prayer of Manasseh and 4 Maccabees (Brenton) take ids 78 and 79, after
+    Revelation; the app lists them after 2 Chronicles and 3 Maccabees.
 Translator-supplied words (USFM \\add, italics in print) are kept as <i>;
 footnotes, cross references and alternate verse numbers are dropped.
 """

@@ -406,12 +406,29 @@ class Repository {
   (String, String) _bibleTablesFor(String translation) =>
       _bibleTables[translation] ?? ('bible', 'bible_book');
 
+  /// Books the Synodal does not carry, keyed by id, with the id of the book
+  /// they are listed after. Their ids (78, 79) only follow Revelation so that
+  /// the Synodal ids stay shared across translations; in the list the Prayer of
+  /// Manasseh follows 2 Chronicles (the Synodal prints it at the end of
+  /// 2 Chronicles 36) and 4 Maccabees follows 3 Maccabees (as in the Greek
+  /// Bible).
+  static const _bibleListedAfter = {78: 14, 79: 49};
+
+  /// The position of a book in the list: its id, or just after the book it is
+  /// listed after.
+  static double bibleBookPosition(int id) {
+    final after = _bibleListedAfter[id];
+    return after == null ? id.toDouble() : after + 0.5;
+  }
+
   Future<List<NamedRow>> bibleBooks({String translation = 'synodal'}) async {
     final (books, _) = _bibleTablesFor(translation);
     final rows = await _db.query(books, orderBy: '_id');
     return rows
         .map((r) => NamedRow(r['_id'] as int, r['name_book'] as String))
-        .toList();
+        .toList()
+      ..sort((a, b) =>
+          bibleBookPosition(a.id).compareTo(bibleBookPosition(b.id)));
   }
 
   Future<List<NamedRow>> bibleChapters(int bookId,
