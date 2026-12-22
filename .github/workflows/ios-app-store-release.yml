@@ -94,6 +94,32 @@ jobs:
           bundler-cache: true
           working-directory: ios
 
+      # One long-lived Apple Development certificate (secrets
+      # APPLE_DEV_CERT_P12_*, expires 2027-12-22), put in a temporary keychain
+      # so Xcode's automatic signing reuses it instead of creating a new
+      # certificate on every run: Apple caps them, and each revoke e-mails the
+      # account. Without the secrets the run falls back to the old behaviour.
+      - name: Install the signing certificate
+        if: vars.APP_STORE_CONNECT_READY == 'true'
+        env:
+          P12_BASE64: ${{ secrets.APPLE_DEV_CERT_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.APPLE_DEV_CERT_P12_PASSWORD }}
+        run: |
+          if [ -z "$P12_BASE64" ]; then echo "No CI certificate; Xcode will create one."; exit 0; fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          curl -fsSL https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o "$RUNNER_TEMP/wwdr.cer"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/wwdr.cer" -k "$KEYCHAIN" -t cert -A || true
+          security import "$RUNNER_TEMP/signing.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/wwdr.cer"
+          security find-identity -v -p codesigning "$KEYCHAIN"
+
       - name: Sign, upload, and (once live) submit
         if: vars.APP_STORE_CONNECT_READY == 'true'
         working-directory: ios
@@ -168,6 +194,32 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
           working-directory: ios
+
+      # One long-lived Apple Development certificate (secrets
+      # APPLE_DEV_CERT_P12_*, expires 2027-12-22), put in a temporary keychain
+      # so Xcode's automatic signing reuses it instead of creating a new
+      # certificate on every run: Apple caps them, and each revoke e-mails the
+      # account. Without the secrets the run falls back to the old behaviour.
+      - name: Install the signing certificate
+        if: vars.APP_STORE_CONNECT_READY == 'true'
+        env:
+          P12_BASE64: ${{ secrets.APPLE_DEV_CERT_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.APPLE_DEV_CERT_P12_PASSWORD }}
+        run: |
+          if [ -z "$P12_BASE64" ]; then echo "No CI certificate; Xcode will create one."; exit 0; fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          curl -fsSL https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o "$RUNNER_TEMP/wwdr.cer"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/wwdr.cer" -k "$KEYCHAIN" -t cert -A || true
+          security import "$RUNNER_TEMP/signing.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/wwdr.cer"
+          security find-identity -v -p codesigning "$KEYCHAIN"
 
       - name: Sign, upload, and (once live) submit
         if: vars.APP_STORE_CONNECT_READY == 'true'
