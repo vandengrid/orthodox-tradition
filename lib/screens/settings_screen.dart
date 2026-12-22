@@ -86,7 +86,7 @@ class SettingsScreen extends StatelessWidget {
               const Divider(),
               _SectionHeader(l10n.settingsSectionCalendar),
               _ChoiceTile(
-                leading: const Icon(Icons.restaurant),
+                leading: const Icon(Icons.hourglass_empty),
                 title: l10n.settingsFastRule,
                 value: fastRuleLabel(l10n, settings.fastRule),
                 onTap: () => _pick(
