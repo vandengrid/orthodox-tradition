@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 import '../calendar/fast_degree.dart';
+import '../calendar/fast_rule.dart';
 import '../calendar/lectionary.dart';
 import '../calendar/movable_calendar.dart';
 import '../calendar/pascha.dart';
@@ -41,7 +42,10 @@ class Repository {
   // Calendar day
   // ---------------------------------------------------------------------------
 
-  Future<DayInfo?> dayInfo(DateTime date, {String lang = 'ru'}) async {
+  /// [fastRule] is one of [FastRule.options]: which fasting practice the fast
+  /// line and its tint follow (see [FastRule]).
+  Future<DayInfo?> dayInfo(DateTime date,
+      {String lang = 'ru', String fastRule = FastRule.mp}) async {
     final y = _yearColumn(date.year);
     final rows = await _db.query(
       'data_calendar',
@@ -98,11 +102,17 @@ class Repository {
     // fast is translated from the effective RU string, keeping the meal degree
     // the stored grid supplies.
     final ruWeek = hasR ? rRaw : MovableCalendar.weekLabel(date);
-    final ruFast = hasP ? pRaw : MovableCalendar.fastLabel(date);
+    final ruFast = hasP
+        ? FastRule.resolve(fastRule, pRaw, s('p${y}_info'))
+        : MovableCalendar.fastLabel(date);
     final week = lang == 'en' ? MovableCalendar.weekLabel(date, lang: 'en') : ruWeek;
     // Lay display: drop the monastic сухоядение floor from the shown string (the
     // parsed degree below still comes from the original, so the tint is unchanged).
-    final ruFastShown = MovableCalendar.layFast(ruFast);
+    // Under the Typikon rule the reader asked for the Typikon itself, so its
+    // сухоядение stays in the text.
+    final ruFastShown = fastRule == FastRule.typikon
+        ? ruFast
+        : MovableCalendar.layFast(ruFast);
     final fast = lang == 'en'
         ? MovableCalendar.translateFast(ruFastShown)
         : ruFastShown;
@@ -211,14 +221,14 @@ class Repository {
   /// week/tone line in [lang]. One [dayInfo] per day plus the two batch queries;
   /// loaded once per month by the view.
   Future<List<MonthCell>> monthCells(int year, int month,
-      {String lang = 'ru'}) async {
+      {String lang = 'ru', String fastRule = FastRule.mp}) async {
     final levels = await monthHolidayLevels(year, month);
-    final fasts = await monthFasts(year, month);
+    final fasts = await monthFasts(year, month, fastRule: fastRule);
     final days = DateTime(year, month + 1, 0).day;
     final out = <MonthCell>[];
     for (var d = 1; d <= days; d++) {
       final date = DateTime(year, month, d);
-      final info = await dayInfo(date, lang: lang);
+      final info = await dayInfo(date, lang: lang, fastRule: fastRule);
       final isGreat = (levels[d] ?? -1) == 2;
       final isSunday = date.weekday == DateTime.sunday;
       // Great feast first, then the day's saints; the view reduces it to a
@@ -247,8 +257,10 @@ class Repository {
   /// and the day header can never disagree. For years outside the stored window
   /// the season is computed from the movable cycle (matching [dayInfo]); the
   /// computed value carries the season but no meal degree, so the grid draws the
-  /// generic fast bar (see [MovableCalendar]).
-  Future<Map<int, DayFast>> monthFasts(int year, int month) async {
+  /// generic fast bar (see [MovableCalendar]). [fastRule] picks the practice, as
+  /// in [dayInfo].
+  Future<Map<int, DayFast>> monthFasts(int year, int month,
+      {String fastRule = FastRule.mp}) async {
     if (!_hasStoredYear(year)) {
       final days = DateTime(year, month + 1, 0).day; // last day of month
       return {
@@ -259,15 +271,24 @@ class Repository {
     final y = _yearColumn(year);
     final rows = await _db.query(
       'data_calendar',
-      columns: ['day', 'p$y'],
+      columns: ['day', 'p$y', 'p${y}_info'],
       where: 'month = ?',
       whereArgs: [month],
     );
     return {
       for (final r in rows)
-        r['day'] as int: parseFast(r['p$y'] as String?),
+        r['day'] as int: parseFast(_storedFast(
+            (r['p$y'] as String?) ?? '',
+            (r['p${y}_info'] as String?) ?? '',
+            fastRule)),
     };
   }
+
+  /// A stored grid cell under [fastRule]; an empty or '#' cell stays as is.
+  static String _storedFast(String stored, String info, String fastRule) =>
+      (stored.isEmpty || stored == '#')
+          ? stored
+          : FastRule.resolve(fastRule, stored, info);
 
   // ---------------------------------------------------------------------------
   // Prayers (Молитвослов)

@@ -34,6 +34,11 @@
   "settingsPrayersLanguage": "Язык молитв",
   "settingsBibleLanguage": "Язык Библии",
 
+  "settingsSectionCalendar": "КАЛЕНДАРЬ",
+  "settingsFastRule": "Устав о посте",
+  "fastRuleMp": "Московский Патриархат (официальный календарь)",
+  "fastRuleTypikon": "Типикон",
+
   "settingsSectionReading": "ЧТЕНИЕ",
   "settingsReaderFontSize": "Размер шрифта",
   "settingsReaderLineSpacing": "Межстрочный интервал",

@@ -3,6 +3,8 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'calendar/fast_rule.dart';
+
 /// Persisted app settings that are not the day/night theme (which stays in
 /// [ThemeController]): the interface language, and the *default* languages the
 /// prayer book and Bible open in.
@@ -31,6 +33,7 @@ class SettingsController extends ChangeNotifier {
   static const interfaceKey = 'interface_language';
   static const prayersKey = 'prayers_language';
   static const bibleKey = 'bible_translation';
+  static const fastRuleKey = 'fast_rule';
 
   /// Whether the first-run language chooser has been completed. Stored so the
   /// welcome modal shows exactly once — on the very first launch — and never
@@ -79,21 +82,28 @@ class SettingsController extends ChangeNotifier {
   /// seam the axis was built for.
   static const bibleOptions = ['synodal', 'brenton_kjv', 'web'];
 
+  /// Fasting practices the calendar can follow (see [FastRule]): the Typikon
+  /// itself (the default), or the Moscow Patriarchate's official grid.
+  static const fastRuleOptions = FastRule.options;
+
   /// The content languages that best match each interface language: the
-  /// prayer-book default and the Bible translation. Changing the interface
-  /// language preselects these (each stays overridable afterwards). Russian
+  /// prayer-book default, the Bible translation and the fasting practice.
+  /// Changing the interface language preselects these (each stays overridable
+  /// afterwards). Russian
   /// prayers default to the civil (Гражданский) text, not Church Slavonic. A
   /// plain table so adding a language is one row, not new logic — keyed by
   /// content-language code (`system` resolves to one of these via the device
   /// locale, see [_contentLanguageFor]).
-  static const contentDefaults = <String, ({String prayers, String bible})>{
-    'ru': (prayers: 'ru', bible: 'synodal'),
-    'en': (prayers: 'jv', bible: 'brenton_kjv'),
+  static const contentDefaults =
+      <String, ({String prayers, String bible, String fast})>{
+    'ru': (prayers: 'ru', bible: 'synodal', fast: FastRule.typikon),
+    'en': (prayers: 'jv', bible: 'brenton_kjv', fast: FastRule.typikon),
   };
 
   String _interfaceLanguage = 'system';
   String _prayersLanguage = 'ru';
   String _bibleTranslation = 'synodal';
+  String _fastRule = FastRule.typikon;
   bool _onboardingComplete = false;
   double _readerFontScale = readerFontScaleDefault;
   double _readerLineHeight = readerLineHeightDefault;
@@ -108,6 +118,10 @@ class SettingsController extends ChangeNotifier {
   /// `synodal` (Russian) | `brenton_kjv` (Brenton's Septuagint + the KJV New
   /// Testament; the English default) | `web` (World English Bible).
   String get bibleTranslation => _bibleTranslation;
+
+  /// `typikon` (the Typikon itself; the default for every interface) | `mp`
+  /// (the Moscow Patriarchate's official grid). See [FastRule].
+  String get fastRule => _fastRule;
 
   /// Whether to show the first-run language chooser. True until
   /// [completeOnboarding] records that it has been dismissed. On a launch with an
@@ -153,6 +167,8 @@ class SettingsController extends ChangeNotifier {
           _clamp(prefs.getString(prayersKey), prayersOptions, content.prayers);
       _bibleTranslation =
           _clamp(prefs.getString(bibleKey), bibleOptions, content.bible);
+      _fastRule =
+          _clamp(prefs.getString(fastRuleKey), fastRuleOptions, content.fast);
       _onboardingComplete = prefs.getBool(onboardingKey) ?? false;
       _readerFontScale = _clampDouble(prefs.getDouble(readerFontKey),
           readerFontScaleMin, readerFontScaleMax, readerFontScaleDefault);
@@ -166,6 +182,7 @@ class SettingsController extends ChangeNotifier {
       final content = contentDefaults[_contentLanguageFor('system')]!;
       _prayersLanguage = content.prayers;
       _bibleTranslation = content.bible;
+      _fastRule = content.fast;
       _onboardingComplete = false;
       _readerFontScale = readerFontScaleDefault;
       _readerLineHeight = readerLineHeightDefault;
@@ -197,7 +214,7 @@ class SettingsController extends ChangeNotifier {
   }
 
   /// Sets the interface language and **preselects** the prayer-book and Bible
-  /// languages that match it (from [contentDefaults]) — only when the interface
+  /// languages and the fasting practice that match it (from [contentDefaults]) — only when the interface
   /// actually changes, so it never clobbers a manual override on a no-op set, and
   /// never runs at load time (a persisted choice survives a restart). Each
   /// content axis stays independently editable afterwards.
@@ -210,6 +227,7 @@ class SettingsController extends ChangeNotifier {
     final defaults = contentDefaults[_contentLanguageFor(value)]!;
     await setPrayersLanguage(defaults.prayers);
     await setBibleTranslation(defaults.bible);
+    await setFastRule(defaults.fast);
   }
 
   /// The device locale `system` resolves to. A seam so tests can pin a device
@@ -238,6 +256,7 @@ class SettingsController extends ChangeNotifier {
     final content = contentDefaults[_contentLanguageFor(language)]!;
     _prayersLanguage = content.prayers;
     _bibleTranslation = content.bible;
+    _fastRule = content.fast;
     _onboardingComplete = true;
     notifyListeners();
   }
@@ -249,6 +268,10 @@ class SettingsController extends ChangeNotifier {
   Future<void> setBibleTranslation(String value) =>
       _set(bibleKey, bibleOptions, value, () => _bibleTranslation,
           (v) => _bibleTranslation = v);
+
+  Future<void> setFastRule(String value) =>
+      _set(fastRuleKey, fastRuleOptions, value, () => _fastRule,
+          (v) => _fastRule = v);
 
   Future<void> setReaderFontScale(double value) => _setDouble(
       readerFontKey, value, readerFontScaleMin, readerFontScaleMax,
@@ -366,6 +389,7 @@ class SettingsController extends ChangeNotifier {
     _interfaceLanguage = 'system';
     _prayersLanguage = 'ru';
     _bibleTranslation = 'synodal';
+    _fastRule = FastRule.typikon;
     _onboardingComplete = false;
     _readerFontScale = readerFontScaleDefault;
     _readerLineHeight = readerLineHeightDefault;

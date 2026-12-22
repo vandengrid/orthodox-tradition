@@ -9,7 +9,7 @@ import '../widgets/day_night_button.dart';
 import '../widgets/max_content_width.dart';
 import '../widgets/reader_settings.dart';
 
-/// Настройки — appearance and language.
+/// Настройки — appearance, language and the calendar's fasting rules.
 ///
 /// Every row is a tile showing its current value and opening a radio picker, so
 /// the screen reads as one consistent list. Appearance carries the day/night
@@ -81,6 +81,21 @@ class SettingsScreen extends StatelessWidget {
                   selected: settings.bibleTranslation,
                   label: (code) => bibleTranslationLabel(l10n, code),
                   onSelected: settings.setBibleTranslation,
+                ),
+              ),
+              const Divider(),
+              _SectionHeader(l10n.settingsSectionCalendar),
+              _ChoiceTile(
+                leading: const Icon(Icons.restaurant),
+                title: l10n.settingsFastRule,
+                value: fastRuleLabel(l10n, settings.fastRule),
+                onTap: () => _pick(
+                  context,
+                  title: l10n.settingsFastRule,
+                  options: SettingsController.fastRuleOptions,
+                  selected: settings.fastRule,
+                  label: (code) => fastRuleLabel(l10n, code),
+                  onSelected: settings.setFastRule,
                 ),
               ),
               const Divider(),

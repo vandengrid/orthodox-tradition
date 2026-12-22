@@ -114,7 +114,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       drawer: AppDrawer(onCalendar: () => setState(() => _monthView = false)),
-      body: _monthView ? _buildMonth() : _buildDay(),
+      // Rebuilt when a setting changes (the fasting rules), so both views
+      // re-query the day / month with the new choice.
+      body: ListenableBuilder(
+        listenable: SettingsController.instance,
+        builder: (context, _) => _monthView ? _buildMonth() : _buildDay(),
+      ),
     );
   }
 
@@ -125,7 +130,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildDay() {
     return FutureBuilder<DayInfo?>(
       future: _repo.dayInfo(_date,
-          lang: Localizations.localeOf(context).languageCode),
+          lang: Localizations.localeOf(context).languageCode,
+          fastRule: SettingsController.instance.fastRule),
       builder: (context, snap) {
         final loading =
             !snap.hasData && snap.connectionState != ConnectionState.done;
@@ -249,7 +255,8 @@ class _HomeScreenState extends State<HomeScreen> {
   // ---------------------------------------------------------------------------
 
   Future<List<MonthCell>> _monthData(DateTime date, String lang) =>
-      _repo.monthCells(date.year, date.month, lang: lang);
+      _repo.monthCells(date.year, date.month,
+          lang: lang, fastRule: SettingsController.instance.fastRule);
 
   /// Primary feast name for a cell: the plain-text top commemoration, or — for a
   /// movable great feast that lives in no column (Pascha, Ascension…) — its name

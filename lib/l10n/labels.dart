@@ -87,6 +87,12 @@ String bibleTranslationLabel(AppLocalizations l10n, String code) =>
       _ => _marker('RU', l10n.bibleSynodal),
     };
 
+/// The settings label for a fasting rule (see `FastRule`).
+String fastRuleLabel(AppLocalizations l10n, String code) => switch (code) {
+      'typikon' => l10n.fastRuleTypikon,
+      _ => l10n.fastRuleMp,
+    };
+
 /// Composes a `TAG - Name` language marker. The tag groups the variants of one
 /// language (RU, EN, …); the name distinguishes them within it.
 String _marker(String tag, String name) => '$tag - $name';

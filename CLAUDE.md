@@ -71,6 +71,15 @@ year. What is computed:
   in-window (it overrides) and a computed day is **never laxer** than the grid —
   validated in `test/movable_calendar_test.dart` against all five stored years.
   The info line still says it was computed.
+- **Fasting rules setting** ([lib/calendar/fast_rule.dart](lib/calendar/fast_rule.dart),
+  Settings → Calendar): `mp` shows the stored `p{year}` grid (from 2025 the Moscow
+  Patriarchate's official rop.ru grid); `typikon` shows the Typikon line that
+  `p{year}_info` carries after «Ниже дополнительно приводится пост по Типикону»
+  (2025–2026, on the days the two can differ), else the stored cell (2022–2024
+  were compiled by the Typikon). Out of window both use the computed floor. The
+  Typikon rule keeps сухоядение in the text (no `layFast`). The default is
+  `typikon` for both interface languages. Not on the onboarding screen,
+  on purpose. Day view, its tint and the month grid all read the same rule.
 
 - **St Theophan's daily thought (`tf`)** — the id into `think_feofan` is
   **computed** out-of-window by

@@ -373,6 +373,7 @@ class MovableCalendar {
     'сухоядение': 'dry eating',
     'полное воздержание от пищи': 'no food',
     'хлеб, овощи и вино': 'bread, vegetables, wine',
+    'хлеб и вода': 'bread and water',
     'рыбная икра': 'caviar',
     'пища с растительным маслом после вечерни': 'food with oil after Vespers',
   };

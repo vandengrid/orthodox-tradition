@@ -64,6 +64,15 @@
   "settingsBibleLanguage": "Bible language",
   "@settingsBibleLanguage": { "description": "Setting that chooses the Bible translation." },
 
+  "settingsSectionCalendar": "CALENDAR",
+  "@settingsSectionCalendar": { "description": "Settings section header grouping the calendar controls (the fasting rules)." },
+  "settingsFastRule": "Fasting rules",
+  "@settingsFastRule": { "description": "Setting that chooses which fasting practice the calendar shows: the Moscow Patriarchate's official calendar or the Typikon itself." },
+  "fastRuleMp": "Moscow Patriarchate (official calendar)",
+  "@fastRuleMp": { "description": "Fasting-rules option: the official fasting calendar published by the Moscow Patriarchate." },
+  "fastRuleTypikon": "Typikon",
+  "@fastRuleTypikon": { "description": "Fasting-rules option: the Typikon (the Church's book of rubrics) itself, without the relaxations the official calendar adds." },
+
   "settingsSectionReading": "READING",
   "@settingsSectionReading": { "description": "Settings section header grouping the reading-area font size and line spacing controls." },
   "settingsReaderFontSize": "Font size",
