@@ -28,12 +28,43 @@ void main() {
     test('resolve keeps the grid under mp and when no line is given', () {
       const info = 'Ниже дополнительно приводится пост по Типикону.\n\n'
           '<b>Рождественский пост (масло).</b>';
-      expect(FastRule.resolve(FastRule.mp, 'Рождественский пост (рыба).', info),
+      // Friday 18 December 2026 = 5 December old style, a great saint.
+      final sabbas = DateTime(2026, 12, 18);
+      expect(
+          FastRule.resolve(
+              FastRule.mp, 'Рождественский пост (рыба).', info, sabbas),
           'Рождественский пост (рыба).');
       expect(
-          FastRule.resolve(FastRule.typikon, 'Рождественский пост (рыба).', info),
+          FastRule.resolve(
+              FastRule.typikon, 'Рождественский пост (рыба).', info, sabbas),
           'Рождественский пост (масло).');
-      expect(FastRule.resolve(FastRule.typikon, 'Поста нет.', ''), 'Поста нет.');
+      expect(FastRule.resolve(FastRule.typikon, 'Поста нет.', '', sabbas),
+          'Поста нет.');
+    });
+
+    test('a bracketed date keeps the ordinary weekday rule', () {
+      String typikon(String line, DateTime date) =>
+          FastRule.resolve(FastRule.typikon, line, '', date);
+      // Mon 14 Dec 2026 = 1 Dec o.s. [1]: oil in the stored reading, dry eating
+      // by the Typikon's own list.
+      expect(typikon('Рождественский пост (масло).', DateTime(2026, 12, 14)),
+          'Рождественский пост (сухоядение).');
+      // Thu 31 Dec 2026 = 18 Dec o.s. [18]: fish -> oil and wine.
+      expect(typikon('Рождественский пост (рыба).', DateTime(2026, 12, 31)),
+          'Рождественский пост (масло).');
+      // Thu 17 Dec 2026 = 4 Dec o.s., St Barbara, in the Typikon's own list:
+      // fish stays.
+      expect(typikon('Рождественский пост (рыба).', DateTime(2026, 12, 17)),
+          'Рождественский пост (рыба).');
+      // Sun 20 Dec 2026 = 7 Dec o.s. [7]: a Sunday, unaffected.
+      expect(typikon('Рождественский пост (рыба).', DateTime(2026, 12, 20)),
+          'Рождественский пост (рыба).');
+      // Never laxer: a stricter stored reading stays.
+      expect(typikon('Рождественский пост (сухоядение).', DateTime(2026, 12, 31)),
+          'Рождественский пост (сухоядение).');
+      // Only the Nativity Fast has the bracketed list.
+      expect(typikon('Постный день (масло).', DateTime(2026, 12, 14)),
+          'Постный день (масло).');
     });
   });
 
@@ -65,6 +96,25 @@ void main() {
       expect(mp.fast, 'Рождественский пост (пища без масла).');
       expect(ty.fast, 'Рождественский пост (сухоядение).');
       expect(ty.fastDegree, FastDegree.dry);
+    });
+
+    test('December 2026 by the Typikon: the bracketed weekdays are ordinary',
+        () async {
+      // The days the Moscow Patriarchate's bracketed dates had relaxed.
+      const expected = <int, FastDegree>{
+        2: FastDegree.dry, 10: FastDegree.oil, 11: FastDegree.dry,
+        14: FastDegree.dry, 16: FastDegree.dry, 23: FastDegree.dry,
+        28: FastDegree.dry, 30: FastDegree.oil, 31: FastDegree.oil,
+      };
+      for (final e in expected.entries) {
+        final info = (await repo.dayInfo(DateTime(2026, 12, e.key),
+            fastRule: FastRule.typikon))!;
+        expect(info.fastDegree, e.value, reason: '12/${e.key}');
+      }
+      // The official grid is shown exactly as stored.
+      final mp14 =
+          (await repo.dayInfo(DateTime(2026, 12, 14), fastRule: FastRule.mp))!;
+      expect(mp14.fastDegree, FastDegree.fish);
     });
 
     test('English reads the chosen rule too', () async {

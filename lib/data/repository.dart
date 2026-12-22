@@ -103,7 +103,7 @@ class Repository {
     // the stored grid supplies.
     final ruWeek = hasR ? rRaw : MovableCalendar.weekLabel(date);
     final ruFast = hasP
-        ? FastRule.resolve(fastRule, pRaw, s('p${y}_info'))
+        ? FastRule.resolve(fastRule, pRaw, s('p${y}_info'), date)
         : MovableCalendar.fastLabel(date);
     final week = lang == 'en' ? MovableCalendar.weekLabel(date, lang: 'en') : ruWeek;
     // Lay display: drop the monastic сухоядение floor from the shown string (the
@@ -280,15 +280,17 @@ class Repository {
         r['day'] as int: parseFast(_storedFast(
             (r['p$y'] as String?) ?? '',
             (r['p${y}_info'] as String?) ?? '',
-            fastRule)),
+            fastRule,
+            DateTime(year, month, r['day'] as int))),
     };
   }
 
   /// A stored grid cell under [fastRule]; an empty or '#' cell stays as is.
-  static String _storedFast(String stored, String info, String fastRule) =>
+  static String _storedFast(
+          String stored, String info, String fastRule, DateTime date) =>
       (stored.isEmpty || stored == '#')
           ? stored
-          : FastRule.resolve(fastRule, stored, info);
+          : FastRule.resolve(fastRule, stored, info, date);
 
   // ---------------------------------------------------------------------------
   // Prayers (Молитвослов)

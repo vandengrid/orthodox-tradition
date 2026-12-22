@@ -76,7 +76,12 @@ year. What is computed:
   Patriarchate's official rop.ru grid); `typikon` shows the Typikon line that
   `p{year}_info` carries after «Ниже дополнительно приводится пост по Типикону»
   (2025–2026, on the days the two can differ), else the stored cell (2022–2024
-  were compiled by the Typikon). Out of window both use the computed floor. The
+  were compiled by the Typikon). Both stored readings follow the MP «Богослужебные
+  указания», which add bracketed dates to the Typikon's great-saint list in the
+  Nativity Fast (Nov [17, 19, 23, 27, 28], Dec [1, 3, 7, 10, 13, 15, 18] o.s.);
+  the `typikon` rule takes those weekday relaxations back out (ordinary rule:
+  сухоядение Mon/Wed/Fri, oil and wine Tue/Thu; never laxer). `mp` is shown
+  exactly as stored. Out of window both use the computed floor. The
   Typikon rule keeps сухоядение in the text (no `layFast`). The default is
   `typikon` for both interface languages. Not on the onboarding screen,
   on purpose. Day view, its tint and the month grid all read the same rule.
