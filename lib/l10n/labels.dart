@@ -106,7 +106,7 @@ String _marker(String tag, String name) => '$tag - $name';
       'ru' => (
           badge: 'Переведено ИИ, ожидает проверки редактором',
           details: 'Статья переведена с использованием передового агентного ИИ, '
-              'разработанного компанией Vandengrid LLC, который обеспечивает '
+              'разработанного компанией Vandengrid, который обеспечивает '
               'единообразие терминологии, сохранение стиля оригинала и '
               'последовательность в передаче имён и географических названий. '
               'Такой подход выходит за рамки традиционного машинного перевода и '
@@ -117,7 +117,7 @@ String _marker(String tag, String name) => '$tag - $name';
       _ => (
           badge: 'AI-translated, pending human review',
           details: 'This article was translated using an advanced agentic AI '
-              'approach developed by Vandengrid LLC, designed to ensure '
+              'approach developed by Vandengrid, designed to ensure '
               'consistent terminology, fidelity to the original style, and '
               'uniform rendering of personal and geographical names. The result '
               'goes beyond conventional machine translation, aiming to provide a '

@@ -89,7 +89,7 @@ void main() {
       expect(find.text('AI-translated, pending human review'), findsOneWidget);
       await tester.tap(find.text('AI-translated, pending human review'));
       await _settle(tester);
-      expect(find.textContaining('agentic AI approach developed by Vandengrid LLC'),
+      expect(find.textContaining('agentic AI approach developed by Vandengrid,'),
           findsOneWidget);
     });
   });
