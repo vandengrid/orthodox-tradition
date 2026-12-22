@@ -143,3 +143,37 @@ ContentSource prayerSource(Map<String, Object?> raw) {
   }
   return upstreamSource;
 }
+
+/// The source of a saint's life / icon history: a translated row carries its own
+/// provenance (`src_*`, the same keys as a prayer row). The Russian original is
+/// credited to the site it was published on (the host of its `link_source`
+/// address), and its licence line names the upstream app it was bundled from.
+/// A validated correction of the Russian source (`correction_note`, in the
+/// reader's language) is appended to the editorial note.
+ContentSource descriptionSource(Map<String, Object?> raw) {
+  final base = _descriptionSource(raw);
+  final correction = raw['correction_note'];
+  if (correction is! String || correction.isEmpty) return base;
+  return ContentSource(
+    name: base.name,
+    url: base.url,
+    license: base.license,
+    licenseUrl: base.licenseUrl,
+    note: base.note.isEmpty ? correction : '${base.note}\n\n$correction',
+  );
+}
+
+ContentSource _descriptionSource(Map<String, Object?> raw) {
+  final name = raw['src_name'];
+  if (name is String && name.isNotEmpty) return prayerSource(raw);
+  final line = (raw['link_source'] as String?) ?? '';
+  final url = RegExp(r'https?://\S+').firstMatch(line)?.group(0) ?? '';
+  final host = (Uri.tryParse(url)?.host ?? '').replaceFirst(RegExp(r'^www\.'), '');
+  if (host.isEmpty) return upstreamSource;
+  return ContentSource(
+    name: host,
+    url: url,
+    license: '${upstreamSource.license} (via ${upstreamSource.name})',
+    licenseUrl: upstreamSource.licenseUrl,
+  );
+}

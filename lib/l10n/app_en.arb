@@ -271,6 +271,8 @@
   "@aboutFeatureReference": { "description": "About-page one-line summary of the Reference feature." },
   "aboutAlso": "Also the thoughts of St. Theophan the Recluse, the sayings of the Optina Elders, and the troparia and kontakia of the day.",
   "@aboutAlso": { "description": "About-page note listing the extra content beyond the menu." },
+  "aboutHistoricalNote": "Some historical texts, particularly those from the 19th and 20th centuries, may contain language that modern readers could find concerning. We encourage readers to consider the historical context and approach these texts with Christian love and humility.",
+  "@aboutHistoricalNote": { "description": "About-page note on the language of historical texts (the saints' lives), shown under a soft warning sign." },
   "aboutVersion": "Version",
   "@aboutVersion": { "description": "About-page label for the app version." },
   "aboutFlutterPort": "Flutter port",

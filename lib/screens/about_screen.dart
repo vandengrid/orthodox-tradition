@@ -95,6 +95,26 @@ class AboutScreen extends StatelessWidget {
             l10n.aboutAlso,
             style: text.bodySmall?.copyWith(color: emphasisColor(context)),
           ),
+          const SizedBox(height: 16),
+          const Divider(),
+          const SizedBox(height: 8),
+          // A note on the language of historical texts (the saints' lives).
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 1, right: 10),
+                child: Icon(Icons.warning_amber_rounded,
+                    size: 20, color: emphasisColor(context).withValues(alpha: 0.75)),
+              ),
+              Expanded(
+                child: Text(
+                  l10n.aboutHistoricalNote,
+                  style: text.bodySmall?.copyWith(color: emphasisColor(context)),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 24),
           const Divider(),
           // Left out rather than guessed when the platform cannot report it.

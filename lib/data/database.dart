@@ -26,6 +26,27 @@ class AppDatabase {
   /// Bump this whenever the bundled `calendar.db.gz` is regenerated so existing
   /// installs re-inflate the new data. Started from the upstream app's
   /// `DATABASE_VERSION` (104 = the 2026 calendar release); our changes since:
+  /// v143: the info notes of entry 560 name only its source.
+  /// v142: nine entries from OrthodoxWiki, Wikipedia, pck.kz and sobor.by (3,733 English);
+  ///   ai_translation in description_holiday_l10n and content_sources.
+  /// v141: entries 1057 and 2210 carry the Pravoslavie.Ru church calendar texts.
+  /// v140: English for the movable feasts, synaxes and the rest (3,729 in all),
+  ///   95 more corrections; entry 560 takes the Pravoslavie.Ru life (content_sources).
+  /// v139: English lives for August (3,613 in all) and 168 more corrections.
+  /// v138: English lives for July (3,318 in all) and 110 more corrections.
+  /// v137: English lives for June (3,060 in all) and 115 more corrections.
+  /// v136: English lives for May (2,809 in all) and 111 more corrections.
+  /// v135: English lives for April (2,592 in all) and 111 more corrections.
+  /// v134: English lives for March (2,389 in all) and 97 more corrections.
+  /// v133: English lives for February (2,119 in all) and 78 more corrections.
+  /// v132: English lives for January (1,842 in all) and 150 more corrections.
+  /// v131: English lives for October–December (1,575 entries in all) and the
+  /// validated corrections of the Russian source with their notes
+  /// (content_corrections).
+  /// v130: translated saints' lives and icon histories — a new
+  /// `description_holiday_l10n` table, one row per `(_id, lang)`, built by
+  /// tool/content_l10n from content/l10n; the Russian `description_holiday` is
+  /// unchanged and stays the per-entry fallback. First set: English, September.
   /// v129: a second English Bible — `bible_bk` / `bible_book_bk` hold Brenton's
   /// Septuagint Old Testament with the King James New Testament (and its
   /// 2 Esdras), both public domain via ebible.org, on the Synodal book ids;
@@ -110,7 +131,7 @@ class AppDatabase {
   /// set (public-domain Hapgood text).
   /// v105: Church Slavonic prayer text converted from the legacy Canonic (UCS)
   /// font encoding to Unicode, so it renders in the bundled Ponomar face.
-  static const _dbVersion = 129;
+  static const _dbVersion = 143;
 
   Database? _db;
   Database get db => _db!;

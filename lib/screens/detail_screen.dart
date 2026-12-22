@@ -17,11 +17,12 @@ import '../widgets/reader_settings.dart';
 /// Generic reader screen: a title (and optional subtitle / source) above an
 /// HTML body. Used for saints' lives, prayers, fasts, descriptions, etc.
 ///
-/// When opened on a prayer (a [prayerUid]/[prayerKind] is given) the app bar
-/// gains two extra controls: an **info** button showing the text's source and
-/// licence, and a **language** button that switches the language of *this*
-/// prayer for *this* viewing only — a transient choice that resets when the
-/// reader is left (it never touches the persisted default or the list).
+/// When opened on a prayer (a [prayerUid]/[prayerKind] is given) or on a
+/// saint's life / icon history (a [lifeId]), the app bar gains two extra
+/// controls: an **info** button showing the text's source and licence, and a
+/// **language** button that switches the language of *this* text for *this*
+/// viewing only — a transient choice that resets when the reader is left (it
+/// never touches the persisted default or the list).
 class DetailScreen extends StatefulWidget {
   final String title;
   final String? subtitle;
@@ -43,6 +44,10 @@ class DetailScreen extends StatefulWidget {
   final String? prayerLang; // language it opened in
   final Map<String, Object?> prayerRaw; // provenance of the opened prayer
 
+  /// Life context (optional): the `description_holiday` id. Its language and
+  /// provenance ride in [prayerLang] / [prayerRaw], the same keys a prayer uses.
+  final int? lifeId;
+
   const DetailScreen({
     super.key,
     required this.title,
@@ -58,6 +63,7 @@ class DetailScreen extends StatefulWidget {
     this.prayerKind,
     this.prayerLang,
     this.prayerRaw = const {},
+    this.lifeId,
   });
 
   @override
@@ -70,6 +76,7 @@ class _DetailScreenState extends State<DetailScreen> {
   // The currently-shown text. Starts from the widget and, in prayer mode, is
   // replaced by the transient language switch.
   late String _title = widget.title;
+  late String? _subtitle = widget.subtitle;
   late String _html = widget.html;
   late bool _cs = widget.churchSlavonic;
   late Map<String, Object?> _raw = widget.prayerRaw;
@@ -80,27 +87,31 @@ class _DetailScreenState extends State<DetailScreen> {
   List<String> _langs = const [];
 
   bool get _isPrayer => widget.prayerUid != null && widget.prayerKind != null;
+  bool get _isLife => widget.lifeId != null;
 
   @override
   void initState() {
     super.initState();
-    if (_isPrayer) _loadLanguages();
+    if (_isPrayer || _isLife) _loadLanguages();
   }
 
   Future<void> _loadLanguages() async {
-    final langs =
-        await _repo.prayerLanguages(widget.prayerKind!, widget.prayerUid!);
+    final langs = _isLife
+        ? await _repo.holidayDescriptionLanguages(widget.lifeId!)
+        : await _repo.prayerLanguages(widget.prayerKind!, widget.prayerUid!);
     if (mounted) setState(() => _langs = langs);
   }
 
   Future<void> _switchLanguage(String lang) async {
     if (lang == _lang) return;
-    final row =
-        await _repo.prayerByUid(lang, widget.prayerKind!, widget.prayerUid!);
+    final row = _isLife
+        ? await _repo.holidayDescription(widget.lifeId!, lang: lang)
+        : await _repo.prayerByUid(lang, widget.prayerKind!, widget.prayerUid!);
     if (row == null || !mounted) return;
     setState(() {
       _lang = (row.raw['lang'] as String?) ?? lang;
       _title = row.name;
+      if (_isLife) _subtitle = row.raw['name_title'] as String?;
       _html = row.text ?? '';
       _cs = _lang == 'cs';
       _raw = row.raw;
@@ -108,7 +119,7 @@ class _DetailScreenState extends State<DetailScreen> {
   }
 
   void _showInfo(AppLocalizations l10n) {
-    final src = prayerSource(_raw);
+    final src = _isLife ? descriptionSource(_raw) : prayerSource(_raw);
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -181,14 +192,14 @@ class _DetailScreenState extends State<DetailScreen> {
                 );
               },
             ),
-          if (_isPrayer)
+          if (_isPrayer || _isLife)
             IconButton(
               tooltip: l10n.tooltipPrayerInfo,
               icon: const Icon(Icons.info_outline),
               onPressed: () => _showInfo(l10n),
             ),
-          // Only offer the switch when the prayer exists in more than one language.
-          if (_isPrayer && _langs.length > 1)
+          // Only offer the switch when the text exists in more than one language.
+          if ((_isPrayer || _isLife) && _langs.length > 1)
             PopupMenuButton<String>(
               tooltip: l10n.tooltipPrayerLanguage,
               initialValue: _lang,
@@ -198,7 +209,9 @@ class _DetailScreenState extends State<DetailScreen> {
                 for (final code in _langs)
                   PopupMenuItem(
                       value: code,
-                      child: Text(prayersLanguageLabel(l10n, code))),
+                      child: Text(_isLife
+                          ? contentLanguageLabel(l10n, code)
+                          : prayersLanguageLabel(l10n, code))),
               ],
             ),
           const DayNightButton(),
@@ -214,6 +227,12 @@ class _DetailScreenState extends State<DetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // A text we translated (ai_translation 'y') says so first.
+            if (_isLife && _raw['ai_translation'] == 'y')
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: AiTranslationBadge(lang: _lang ?? 'ru'),
+              ),
             if (widget.headerImageAsset != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -244,11 +263,11 @@ class _DetailScreenState extends State<DetailScreen> {
                   ],
                 ),
               ),
-            if (widget.subtitle != null && widget.subtitle!.isNotEmpty)
+            if (_subtitle != null && _subtitle!.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
-                  widget.subtitle!,
+                  _subtitle!,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: emphasisColor(context),
                       ),
@@ -270,9 +289,11 @@ class _DetailScreenState extends State<DetailScreen> {
                 );
               },
             ),
-            // A prayer's source lives behind the info button; other content
-            // (saints' lives, etc.) still shows its source line here.
+            // A prayer's source lives behind the info button, and so does a
+            // translated life's; the Russian original of a life (and other
+            // content) still shows its source line here as well.
             if (!_isPrayer &&
+                (_lang == null || _lang == 'ru') &&
                 widget.sourceLink != null &&
                 widget.sourceLink!.isNotEmpty)
               Padding(
@@ -284,6 +305,75 @@ class _DetailScreenState extends State<DetailScreen> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+/// A soft notice above an AI-translated text: a small badge that opens the
+/// explanation. Worded in the language of the text ([aiTranslationNotice]).
+class AiTranslationBadge extends StatelessWidget {
+  const AiTranslationBadge({super.key, required this.lang});
+
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final notice = aiTranslationNotice(lang);
+    final scheme = Theme.of(context).colorScheme;
+    final color = emphasisColor(context);
+    return Semantics(
+      button: true,
+      label: notice.badge,
+      child: Material(
+        color: scheme.secondaryContainer.withValues(alpha: 0.45),
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: () => _showDetails(context, notice),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.auto_awesome, size: 14, color: color),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(notice.badge,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelMedium
+                          ?.copyWith(color: color)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showDetails(BuildContext context, ({String badge, String details}) notice) {
+    final l10n = AppLocalizations.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.auto_awesome, color: emphasisColor(context)),
+            const SizedBox(width: 10),
+            Flexible(child: Text(notice.badge)),
+          ],
+        ),
+        content: Text(notice.details),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.commonClose),
+          ),
+        ],
       ),
     );
   }

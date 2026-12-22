@@ -31,6 +31,18 @@ Modifications by Vandengrid LLC. The bundled database is a modified version of
 the upstream content. The changes are:
   - English columns were added beside the Russian ones, with English
     translations of the daily commemorations and of the notes on the readings;
+  - a description_holiday_l10n table was added with translations of saints'
+    lives and icon histories (English, from September), made by Vandengrid
+    LLC from the Russian texts; each row credits the site the Russian text was
+    published on and is shown with that credit in the reader's info panel;
+  - plain mistakes in the Russian lives (misspelled names, wrong years), once
+    confirmed against independent church sources, were corrected; each
+    correction is listed in content/corrections/ and noted in the reader's
+    info panel;
+  - twelve entries carry a text from another source instead of the upstream
+    one, each source allowing reuse (Pravoslavie.Ru, OrthodoxWiki, Wikipedia,
+    the Orthodox Church of Kazakhstan, a Minsk parish; see the entries
+    below); listed in content/replacements/;
   - the Church Slavonic prayer texts were transcoded from the legacy UCS font
     encoding to Unicode Church Slavonic;
   - the links between prayers were rewritten from integer ids to universal
@@ -38,6 +50,75 @@ the upstream content. The changes are:
   - the World English Bible, Brenton/KJV and Jordanville tables were added
     (each described in its own entry below);
   - additional per-year calendar data was added.
+
+------
+
+** Pravoslavie.Ru — Orthodox church calendar (days.pravoslavie.ru)
+   -- https://days.pravoslavie.ru/
+
+The Russian texts of entries 560 (Hieromartyr Gregory V, Patriarch of
+Constantinople — https://days.pravoslavie.ru/Life/life826.htm), 1057
+(Equal-to-the-Apostles Olga — https://days.pravoslavie.ru/Life/life6777.htm)
+and 2210 (the Narva Icon of the Mother of God —
+https://days.pravoslavie.ru/Life/life4442.htm), and the English translations
+made from them by Vandengrid LLC, come from the Orthodox church calendar of
+Pravoslavie.Ru. © Pravoslavie.Ru. The site allows reprinting with a link to
+Pravoslavie.Ru ("При перепечатке ссылка на Православие.Ru обязательна",
+https://pravoslavie.ru/). The reader's info panel links each article and
+states these terms. The translations are MIT-licensed like the rest of
+Vandengrid's translations; the Russian texts remain under their source's
+terms.
+
+------
+
+** OrthodoxWiki — https://orthodoxwiki.org/
+
+Entries 606 (Martyr Gabriel of Białystok, the Life section of
+https://orthodoxwiki.org/Gabriel_of_Bia%C5%82ystok), 650 (St. Basil of Ostrog,
+https://orthodoxwiki.org/Basil_of_Ostrog), 1040 (the Kazan Icon, the history
+part of https://orthodoxwiki.org/Our_Lady_of_Kazan) and 2483 (Hieromartyr
+Andronicus of Perm, https://orthodoxwiki.org/Andronik_(Nikolsky)_of_Perm, with
+its dates corrected and the corrections noted) carry the English text of these
+OrthodoxWiki articles, by OrthodoxWiki contributors, under the Creative Commons
+Attribution-ShareAlike 2.5 licence (https://creativecommons.org/licenses/by-sa/2.5/;
+OrthodoxWiki also offers the GFDL). The Russian texts of these entries are
+Vandengrid LLC's translations of them and are licensed CC BY-SA as well.
+
+------
+
+** Wikipedia — https://www.wikipedia.org/
+
+Entries 490 (Venerable Martyr Eustratius of the Caves: the Life section of the
+Russian Wikipedia article, https://ru.wikipedia.org/wiki/Евстратий_Печерский),
+2603 (Hieromartyr Ambrose (Gudko): https://en.wikipedia.org/wiki/Ambrose_Gudko)
+and 800 (St. Innocent (Borisov): the biography in
+https://uk.wikipedia.org/wiki/Інокентій_Херсонський) carry texts by Wikipedia
+contributors under the Creative Commons Attribution-ShareAlike 4.0 licence
+(https://creativecommons.org/licenses/by-sa/4.0/). Vandengrid LLC's
+translations of them (English for 490 and 800, Russian for 2603 and 800) are
+licensed CC BY-SA 4.0 as well. The Russian translations of the OrthodoxWiki and
+Wikipedia texts draw on the wording of the Russian Wikipedia articles on the
+same saints (CC BY-SA 4.0).
+
+------
+
+** The Orthodox Church of Kazakhstan — https://pck.kz/
+
+Entry 2407 (Hieromartyr Eustathius Malakhovsky) carries the record published
+by the Metropolitan district of the Russian Orthodox Church in the Republic of
+Kazakhstan, in its Russian and English versions. "Copyright © 2024
+Metropolitan district in the Republic of Kazakhstan. Use of materials is
+permitted provided there is an active link to the site." The reader's info
+panel links the record.
+
+------
+
+** The parish of the icon "Joy of All Who Sorrow", Minsk — http://www.sobor.by/
+
+Entry 3830 (Hieroconfessor Michael Novitsky) carries the paragraph on him
+from the article "Гонимая Церковь" (http://www.sobor.by/hoteev_gonimaja_ch.htm),
+whose site asks for a link when its materials are used; the reader's info
+panel links it. The English is Vandengrid LLC's translation (MIT).
 
 ------
 

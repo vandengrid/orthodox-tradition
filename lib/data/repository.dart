@@ -500,14 +500,86 @@ class Repository {
   // Descriptions (saints' lives, holidays, fasts)
   // ---------------------------------------------------------------------------
 
-  Future<NamedRow?> holidayDescription(int id) async {
+  /// A saint's life / icon history in [lang], falling back to the Russian
+  /// original when that entry has no translation in [lang].
+  ///
+  /// Translations live in `description_holiday_l10n`, one row per `(_id, lang)`
+  /// (see docs/translation/README.md); the Russian stays in
+  /// `description_holiday`. [NamedRow.raw] carries the resolved `lang`, the
+  /// Russian `link_source`, and — for a translated row — its provenance
+  /// (`src_name`, `src_url`, `src_license`, `src_license_url`, `src_note`), the
+  /// same keys a prayer row carries, so [prayerSource] reads either.
+  Future<NamedRow?> holidayDescription(int id, {String lang = 'ru'}) async {
+    final row = await _holidayDescription(id, lang);
+    if (row == null) return null;
+    // A validated correction of a mistake in the Russian source carries a note
+    // per language (content_corrections), shown in the info panel.
+    final note = await _db.query('content_corrections',
+        columns: ['note'],
+        where: "tbl = 'description_holiday' AND _id = ? AND lang = ?",
+        whereArgs: [id, row.raw['lang']],
+        limit: 1);
+    if (note.isEmpty) return row;
+    return NamedRow(row.id, row.name,
+        text: row.text,
+        raw: {...row.raw, 'correction_note': note.first['note']});
+  }
+
+  Future<NamedRow?> _holidayDescription(int id, String lang) async {
     final rows = await _db.query('description_holiday',
         where: '_id = ?', whereArgs: [id], limit: 1);
     if (rows.isEmpty) return null;
     final r = rows.first;
+    if (lang != 'ru') {
+      final t = await _db.query('description_holiday_l10n',
+          where: '_id = ? AND lang = ?', whereArgs: [id, lang], limit: 1);
+      if (t.isNotEmpty) {
+        final l = t.first;
+        return NamedRow(id, l['name'] as String,
+            text: l['holiday_description'] as String?,
+            raw: {
+              'name_title': l['name_title'],
+              'link_source': r['link_source'],
+              'lang': lang,
+              'src_name': l['src_name'],
+              'src_url': l['src_url'],
+              'src_license': l['src_license'],
+              'src_license_url': l['src_license_url'],
+              'src_note': l['src_note'],
+              'ai_translation': l['ai_translation'],
+            });
+      }
+    }
+    // A Russian text replaced from another source (content/replacements) carries
+    // that source's own credit and terms (content_sources); every other Russian
+    // row is credited to the site in its link_source.
+    final src = await _db.query('content_sources',
+        where: "tbl = 'description_holiday' AND _id = ? AND lang = 'ru'",
+        whereArgs: [id],
+        limit: 1);
     return NamedRow(r['_id'] as int, r['name'] as String,
         text: r['holiday_description'] as String?,
-        raw: {'name_title': r['name_title'], 'link_source': r['link_source']});
+        raw: {
+          'name_title': r['name_title'],
+          'link_source': r['link_source'],
+          'lang': 'ru',
+          if (src.isNotEmpty) ...{
+            'src_name': src.first['src_name'],
+            'src_url': src.first['src_url'],
+            'src_license': src.first['src_license'],
+            'src_license_url': src.first['src_license_url'],
+            'src_note': src.first['src_note'],
+            'ai_translation': src.first['ai_translation'],
+          },
+        });
+  }
+
+  /// The languages [id]'s description can be read in: Russian (always) first,
+  /// then every translation, for the reader's language switch.
+  Future<List<String>> holidayDescriptionLanguages(int id) async {
+    final rows = await _db.query('description_holiday_l10n',
+        columns: ['lang'], where: '_id = ?', whereArgs: [id], orderBy: 'lang');
+    return ['ru', ...rows.map((r) => r['lang'] as String)];
   }
 
   Future<NamedRow?> otherDescription(int id) async {
@@ -552,18 +624,29 @@ class Repository {
     return buffer.toString();
   }
 
-  /// Menologion / saints search, over the name and the subtitle line.
-  Future<List<NamedRow>> saintsSearch(String query, {int limit = 400}) async {
-    final glob = caseInsensitiveGlob(query);
-    if (glob == null) return allSaints();
+  /// The Menologion rows with each entry's name and category in [lang] where a
+  /// translation exists, Russian otherwise — a partly translated language never
+  /// hides an entry. Ordered translated entries first, then the rest, each by
+  /// name (for Russian nothing is "translated", so it is simply by name).
+  static const _saintsSelect =
+      'SELECT d._id AS _id, COALESCE(t.name, d.name) AS name, '
+      '       COALESCE(t.name_title, d.name_title) AS name_title '
+      'FROM description_holiday d '
+      'LEFT JOIN description_holiday_l10n t ON t._id = d._id AND t.lang = ? ';
 
-    final rows = await _db.query(
-      'description_holiday',
-      columns: ['_id', 'name', 'name_title'],
-      where: 'name GLOB ? OR name_title GLOB ?',
-      whereArgs: [glob, glob],
-      orderBy: 'name',
-      limit: limit,
+  /// Menologion / saints search, over the name and the subtitle line — in
+  /// [lang] and in the Russian original, so a reader may search either way.
+  Future<List<NamedRow>> saintsSearch(String query,
+      {int limit = 400, String lang = 'ru'}) async {
+    final glob = caseInsensitiveGlob(query);
+    if (glob == null) return allSaints(lang: lang);
+
+    final rows = await _db.rawQuery(
+      '$_saintsSelect'
+      'WHERE d.name GLOB ? OR d.name_title GLOB ? '
+      '   OR t.name GLOB ? OR t.name_title GLOB ? '
+      'ORDER BY (t._id IS NULL), 2, 1 LIMIT ?',
+      [lang, glob, glob, glob, glob, limit],
     );
     return rows
         .map((r) => NamedRow(r['_id'] as int, r['name'] as String,
@@ -606,9 +689,13 @@ class Repository {
     return out;
   }
 
-  Future<List<NamedRow>> allSaints({int limit = 500, int offset = 0}) async {
-    final rows = await _db.query('description_holiday',
-        orderBy: 'name', limit: limit, offset: offset);
+  /// The whole Menologion (every entry; a negative [limit] means no limit —
+  /// ~3,700 short rows, which the list builds lazily).
+  Future<List<NamedRow>> allSaints(
+      {int limit = -1, int offset = 0, String lang = 'ru'}) async {
+    final rows = await _db.rawQuery(
+        '${_saintsSelect}ORDER BY (t._id IS NULL), 2, 1 LIMIT ? OFFSET ?',
+        [lang, limit, offset]);
     return rows
         .map((r) => NamedRow(r['_id'] as int, r['name'] as String,
             raw: {'name_title': r['name_title']}))

@@ -1,0 +1,12 @@
+{
+  "en": {
+    "description_holiday": {
+      "src_name": "English translation by Vandengrid LLC of the Russian text published by {site}",
+      "src_url": "{url}",
+      "src_license": "Translation: MIT License (Vandengrid LLC). Russian text: Apache License 2.0, via the app “Pravoslavny Kalendar” (Orthodox Calendar) by Oleksandr Kotyuk",
+      "src_license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "src_note": "A complete translation of the Russian text: nothing is shortened or added. Names of saints follow the usage of the Russian Orthodox Church Outside of Russia, and of the Orthodox Church in America where ROCOR has no English form. Scripture is quoted from Brenton's Septuagint (Old Testament) and the King James Version (New Testament), both public domain. Switch the language to read the Russian original.",
+      "unknown_site": "the upstream app"
+    }
+  }
+}

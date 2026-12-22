@@ -1,0 +1,115 @@
+{
+  "no_cyrillic": true,
+  "forbidden": [
+    {
+      "pattern": "\\bKyiv\\b",
+      "use": "Kiev (ROCOR usage)"
+    },
+    {
+      "pattern": "(?i)\\bKievo-Pechersk|\\bPechersk Lavra",
+      "use": "Kiev Caves Lavra"
+    },
+    {
+      "pattern": "(?i)\\bgreat[ -]martyr",
+      "use": "Greatmartyr (one word)"
+    },
+    {
+      "pattern": "\\bEqual to the Apostles\\b",
+      "use": "Equal-to-the-Apostles"
+    },
+    {
+      "pattern": "(?i)\\bPassion bearer",
+      "use": "Passion-bearer"
+    },
+    {
+      "pattern": "(?i)\\bhegumen",
+      "use": "abbot"
+    },
+    {
+      "pattern": "\\bSaint Petersburg\\b",
+      "use": "St. Petersburg"
+    },
+    {
+      "pattern": "(?<!Most )\\bBlessed Virgin Mary\\b|\\bOur Lady\\b",
+      "use": "the Mother of God / the Theotokos"
+    },
+    {
+      "pattern": "\\bB\\.?C\\.?(?![A-Za-z])",
+      "use": "before the Nativity of Christ"
+    },
+    {
+      "pattern": "«|»",
+      "use": "“ ” quotation marks"
+    },
+    {
+      "pattern": "\\bFr\\. (?=[A-Z])",
+      "use": "Father <name>"
+    },
+    {
+      "pattern": "\\bNKVD Administration\\b",
+      "use": "NKVD Directorate"
+    },
+    {
+      "pattern": "(?i)\\bvillage council",
+      "use": "village soviet"
+    },
+    {
+      "pattern": "(?i)\\bmilitia",
+      "use": "police"
+    },
+    {
+      "pattern": "\\bdeparted to the Lord\\b",
+      "use": "reposed in the Lord"
+    },
+    {
+      "pattern": "\\bRus'",
+      "use": "Rus"
+    },
+    {
+      "pattern": "(?<!\\.)\\.\\.\\.(?!\\.)|[?!]\\.\\.",
+      "use": "… (one ellipsis character)"
+    },
+    {
+      "pattern": "(?i)\\bimmaculate conception\\b",
+      "use": "spotless conception of Christ (the phrase names a Roman Catholic dogma)"
+    },
+    {
+      "pattern": "\\b(?:c/r|c-r|a/s)\\b",
+      "use": "counter-revolutionary / anti-Soviet, spelled out"
+    },
+    {
+      "pattern": "\\b(?:in|at) the (?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) hour of the (?:morning|evening|night)\\b",
+      "use": "clock time: between N-1 and N o'clock"
+    }
+  ],
+  "warn": [
+    {
+      "pattern": "\\b(Alexei|Alexey|Fyodor|Dmitry|Dmitri|Sergei|Sergey|Vasily|Nikolai|Mikhail|Pyotr|Ioann|Georgy|Grigory)\\b",
+      "use": "church form (Alexis, Theodore, Demetrius, Sergius, Basil, Nicholas, Michael, Peter, John, George, Gregory) unless a person outside the Church's life"
+    },
+    {
+      "pattern": "\\bSt (?=[A-Z])",
+      "use": "St. with a period"
+    },
+    {
+      "pattern": "\\bVen (?=[A-Z])",
+      "use": "Ven. with a period"
+    },
+    {
+      "pattern": "\\bthe father\\b",
+      "use": "Father <name> for a priest (keep only for a real parent)"
+    },
+    {
+      "pattern": "\\bthe batiushka\\b|\\bbatiushka\\b",
+      "use": "Batiushka, capitalized"
+    },
+    {
+      "pattern": "(?m)^— |, — ",
+      "use": "English quotation marks for dialogue"
+    },
+    {
+      "pattern": "\\bpopes?\\b(?! of Rome)",
+      "use": "поп is “pop”; “pope” means the Pope of Rome"
+    }
+  ]
+}

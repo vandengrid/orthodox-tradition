@@ -16,11 +16,31 @@ class SaintsScreen extends StatefulWidget {
 class _SaintsScreenState extends State<SaintsScreen> {
   final _repo = Repository.instance;
   final _controller = TextEditingController();
-  late Future<List<NamedRow>> _future = _repo.allSaints();
+  Future<List<NamedRow>>? _future;
+  String _lang = 'ru';
+
+  /// Entries show in the interface language where they are translated (the
+  /// rest stay Russian), so the list follows a language change.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final lang = Localizations.localeOf(context).languageCode;
+    if (_future == null || lang != _lang) {
+      _lang = lang;
+      _future = _load(_controller.text);
+    }
+  }
+
+  Future<List<NamedRow>> _load(String q) => q.trim().isEmpty
+      ? _repo.allSaints(lang: _lang)
+      : _repo.saintsSearch(q, lang: _lang);
 
   void _search(String q) {
+    // A block body: an arrow would return the Future from the setState
+    // callback, which debug builds reject (and the list would not update).
+    final future = _load(q);
     setState(() {
-      _future = q.trim().isEmpty ? _repo.allSaints() : _repo.saintsSearch(q);
+      _future = future;
     });
   }
 
@@ -58,7 +78,7 @@ class _SaintsScreenState extends State<SaintsScreen> {
           ),
           Expanded(
             child: FutureBuilder<List<NamedRow>>(
-              future: _future,
+              future: _future!,
               builder: (context, snap) {
                 if (!snap.hasData) {
                   return const Center(child: CircularProgressIndicator());

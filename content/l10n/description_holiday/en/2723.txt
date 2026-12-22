@@ -1,0 +1,6 @@
+name: Venerable Sabbas of Benephali
+ru_sha1: fd0c432e6a577552b76af65c8ac49df8b764df59
+---
+<b>Venerable Sabbas of Benephali</b>
+
+Venerable Sabbas, in Benephali. Neither this place nor the time of St. Sabbas's life is known.

@@ -51,7 +51,10 @@ class ActivityRouter {
     if (host.startsWith('descriptionholyactivityhost')) {
       final id = int.tryParse(q['id'] ?? '');
       if (id == null) return;
-      final row = await _repo.holidayDescription(id);
+      // The life opens in the interface language when it is translated, and
+      // in the Russian original otherwise (per entry, never blank).
+      final row = await _repo.holidayDescription(id,
+          lang: Localizations.localeOf(context).languageCode);
       if (row == null || !context.mounted) return;
       // A calendar entry with a curated image — a Theotokos icon OR a saint —
       // opens the full description with the icon (and its source/licence) shown
@@ -72,6 +75,9 @@ class ActivityRouter {
               icon == null ? null : '${icon.author(lang)} · ${icon.date(lang)}',
           headerSourceUrl: icon?.sourceUrl,
           headerLicense: icon?.license,
+          lifeId: id,
+          prayerLang: row.raw['lang'] as String?,
+          prayerRaw: row.raw,
         ),
       );
       return;

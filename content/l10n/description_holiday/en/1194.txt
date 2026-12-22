@@ -1,0 +1,6 @@
+name: Venerable Theodosius the New, Physician
+ru_sha1: c6caaf6688572d2e69ef40b76a199ecaa5289359
+---
+<b>Venerable Theodosius the New, Physician</b>
+
+Of the life of Venerable Theodosius the New only this is known: that he was a physician.

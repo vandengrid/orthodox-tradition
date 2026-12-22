@@ -1,0 +1,352 @@
+[
+ {
+  "id": 490,
+  "what": "The Life section of the Russian Wikipedia article on Venerable Martyr Eustratius of the Caves.",
+  "body_file": "description_holiday/490.ru.txt",
+  "source": {
+   "name": "Википедия — статья «Евстратий Печерский», раздел «Житие»",
+   "url": "https://ru.wikipedia.org/wiki/Евстратий_Печерский",
+   "license": "CC BY-SA 4.0 (авторы Википедии)",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "ai_translation": "n"
+  },
+  "notes": {
+   "ru": "Текст — раздел «Житие» статьи русской Википедии «Евстратий Печерский» (ссылка выше), лицензия CC BY-SA 4.0; сноски опущены.",
+   "en": "The Russian text is the Life section of the Russian Wikipedia article on Venerable Martyr Eustratius (linked above), licensed CC BY-SA 4.0; footnote markers are omitted."
+  },
+  "credits": {
+   "en": {
+    "src_name": "English translation by Vandengrid LLC of the Life section of the Russian Wikipedia article on Venerable Martyr Eustratius",
+    "src_license": "CC BY-SA 4.0: the source text by Wikipedia contributors, and this translation",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "src_note": "A complete translation of the Life section of the Russian Wikipedia article (linked above); footnote markers are omitted. Like its source, the translation is licensed CC BY-SA 4.0. Switch the language to read the Russian text.",
+    "ai_translation": "y"
+   }
+  },
+  "sources": [
+   "https://ru.wikipedia.org/wiki/Евстратий_Печерский",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ]
+ },
+ {
+  "id": 560,
+  "what": "The life of Hieromartyr Gregory V as published in the Pravoslavie.Ru church calendar (life826).",
+  "body_file": "description_holiday/560.ru.txt",
+  "source": {
+   "name": "Православие.Ru — Православный церковный календарь",
+   "url": "https://days.pravoslavie.ru/Life/life826.htm",
+   "license": "© Православие.Ru. Перепечатка разрешена при условии ссылки на Православие.Ru",
+   "license_url": "https://pravoslavie.ru/"
+  },
+  "notes": {
+   "ru": "Житие перепечатано с сайта Православие.Ru (ссылка выше); сайт разрешает перепечатку при условии ссылки на источник.",
+   "en": "The Russian life is reprinted from Pravoslavie.Ru, linked above, whose terms allow reuse with a reference to the source."
+  },
+  "credits": {
+   "en": {
+    "src_name": "English translation by Vandengrid LLC of the life published by Pravoslavie.Ru",
+    "src_license": "Translation: MIT License (Vandengrid LLC). Russian text: © Pravoslavie.Ru, used with a reference to the source, as its terms allow",
+    "src_license_url": "https://pravoslavie.ru/",
+    "src_note": "A complete translation of the Russian life published by Pravoslavie.Ru (linked above), whose terms allow reuse with a reference to the source: nothing is shortened or added. Names of saints follow the usage of the Russian Orthodox Church Outside of Russia, and of the Orthodox Church in America where ROCOR has no English form. Switch the language to read the Russian original."
+   }
+  },
+  "sources": [
+   "https://days.pravoslavie.ru/Life/life826.htm",
+   "https://pravoslavie.ru/"
+  ]
+ },
+ {
+  "id": 606,
+  "what": "OrthodoxWiki article “Gabriel of Białystok” (the Life section), as published in English; Russian translation by Vandengrid LLC.",
+  "body_file": "description_holiday/606.ru.txt",
+  "source": {
+   "name": "OrthodoxWiki — «Gabriel of Białystok», раздел «Life» (русский перевод: Vandengrid LLC)",
+   "url": "https://orthodoxwiki.org/Gabriel_of_Bia%C5%82ystok",
+   "license": "CC BY-SA 2.5 (OrthodoxWiki); русский перевод — тоже CC BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "ai_translation": "y"
+  },
+  "notes": {
+   "ru": "Русский текст — перевод статьи OrthodoxWiki «Gabriel of Białystok», раздел «Life» (ссылка выше), лицензия CC BY-SA 2.5; при переводе использованы формулировки статьи русской Википедии «Гавриил Белостокский» (CC BY-SA 4.0). Сноски опущены.",
+   "en": "The Russian text is our translation of the OrthodoxWiki article (linked above), licensed CC BY-SA 2.5; its wording draws on the Russian Wikipedia article on the same subject (CC BY-SA 4.0). Footnote markers are omitted."
+  },
+  "credits": {
+   "en": {
+    "src_name": "OrthodoxWiki — “Gabriel of Białystok”, the Life section",
+    "src_url": "https://orthodoxwiki.org/Gabriel_of_Bia%C5%82ystok",
+    "src_license": "CC BY-SA 2.5 (OrthodoxWiki contributors)",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "src_note": "The text of the Life section of the OrthodoxWiki article (linked above), as published; footnote markers are omitted. Switch the language to read the Russian translation.",
+    "ai_translation": "n"
+   }
+  },
+  "sources": [
+   "https://orthodoxwiki.org/Gabriel_of_Bia%C5%82ystok",
+   "https://creativecommons.org/licenses/by-sa/2.5/"
+  ]
+ },
+ {
+  "id": 650,
+  "what": "OrthodoxWiki article “Basil of Ostrog” (), as published in English; Russian translation by Vandengrid LLC.",
+  "body_file": "description_holiday/650.ru.txt",
+  "source": {
+   "name": "OrthodoxWiki — «Basil of Ostrog» (русский перевод: Vandengrid LLC)",
+   "url": "https://orthodoxwiki.org/Basil_of_Ostrog",
+   "license": "CC BY-SA 2.5 (OrthodoxWiki); русский перевод — тоже CC BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "ai_translation": "y"
+  },
+  "notes": {
+   "ru": "Русский текст — перевод статьи OrthodoxWiki «Basil of Ostrog» (ссылка выше), лицензия CC BY-SA 2.5; при переводе использованы формулировки статьи русской Википедии «Василий Острожский» (CC BY-SA 4.0). Сербские написания имен в скобках опущены.",
+   "en": "The Russian text is our translation of the OrthodoxWiki article (linked above), licensed CC BY-SA 2.5; its wording draws on the Russian Wikipedia article on the same subject (CC BY-SA 4.0). Footnote markers and the Serbian spellings of names in brackets are omitted."
+  },
+  "credits": {
+   "en": {
+    "src_name": "OrthodoxWiki — “Basil of Ostrog”",
+    "src_url": "https://orthodoxwiki.org/Basil_of_Ostrog",
+    "src_license": "CC BY-SA 2.5 (OrthodoxWiki contributors)",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "src_note": "The text of the OrthodoxWiki article (linked above), as published; footnote markers and the Serbian spellings of names in brackets are omitted. Switch the language to read the Russian translation.",
+    "ai_translation": "n"
+   }
+  },
+  "sources": [
+   "https://orthodoxwiki.org/Basil_of_Ostrog",
+   "https://creativecommons.org/licenses/by-sa/2.5/"
+  ]
+ },
+ {
+  "id": 800,
+  "what": "The Ukrainian Wikipedia biography of St. Innocent (Borisov); Russian and English translations by Vandengrid LLC.",
+  "body_file": "description_holiday/800.ru.txt",
+  "source": {
+   "name": "Википедия (укр.) — «Інокентій (Борисов)» (русский перевод: Vandengrid LLC)",
+   "url": "https://uk.wikipedia.org/wiki/Інокентій_Херсонський",
+   "license": "CC BY-SA 4.0 (авторы Википедии); русский перевод — тоже CC BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "ai_translation": "y"
+  },
+  "notes": {
+   "ru": "Русский текст — перевод биографии из статьи украинской Википедии «Інокентій (Борисов)» (ссылка выше), лицензия CC BY-SA 4.0; при переводе использованы формулировки статьи русской Википедии «Иннокентий (Борисов)». Сноски опущены.",
+   "en": "The Russian text is our translation of the biography in the Ukrainian Wikipedia article (linked above), licensed CC BY-SA 4.0; its wording draws on the Russian Wikipedia article on him. Footnote markers are omitted."
+  },
+  "credits": {
+   "en": {
+    "src_name": "English translation by Vandengrid LLC of the Ukrainian Wikipedia article on St. Innocent (Borisov)",
+    "src_url": "https://uk.wikipedia.org/wiki/Інокентій_Херсонський",
+    "src_license": "CC BY-SA 4.0: the source text by Wikipedia contributors, and this translation",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "src_note": "A complete translation of the biography in the Ukrainian Wikipedia article (linked above); footnote markers are omitted. Like its source, the translation is licensed CC BY-SA 4.0. Switch the language to read the Russian translation.",
+    "ai_translation": "y"
+   }
+  },
+  "sources": [
+   "https://uk.wikipedia.org/wiki/Інокентій_Херсонський",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ]
+ },
+ {
+  "id": 1040,
+  "what": "OrthodoxWiki article “Our Lady of Kazan” (the history of the icon), as published in English; Russian translation by Vandengrid LLC.",
+  "body_file": "description_holiday/1040.ru.txt",
+  "source": {
+   "name": "OrthodoxWiki — «Our Lady of Kazan», история иконы (русский перевод: Vandengrid LLC)",
+   "url": "https://orthodoxwiki.org/Our_Lady_of_Kazan",
+   "license": "CC BY-SA 2.5 (OrthodoxWiki); русский перевод — тоже CC BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "ai_translation": "y"
+  },
+  "notes": {
+   "ru": "Русский текст — перевод статьи OrthodoxWiki «Our Lady of Kazan», история иконы (ссылка выше), лицензия CC BY-SA 2.5; при переводе использованы формулировки статьи русской Википедии «Казанская икона Божией Матери» (CC BY-SA 4.0). Раздел с песнопениями не включен.",
+   "en": "The Russian text is our translation of the OrthodoxWiki article (linked above), licensed CC BY-SA 2.5; its wording draws on the Russian Wikipedia article on the same subject (CC BY-SA 4.0). The section of hymns is not included."
+  },
+  "credits": {
+   "en": {
+    "src_name": "OrthodoxWiki — “Our Lady of Kazan”, the history of the icon",
+    "src_url": "https://orthodoxwiki.org/Our_Lady_of_Kazan",
+    "src_license": "CC BY-SA 2.5 (OrthodoxWiki contributors)",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "src_note": "The history of the icon from the OrthodoxWiki article (linked above), as published; the section of hymns is not included. Switch the language to read the Russian translation.",
+    "ai_translation": "n"
+   }
+  },
+  "sources": [
+   "https://orthodoxwiki.org/Our_Lady_of_Kazan",
+   "https://creativecommons.org/licenses/by-sa/2.5/"
+  ]
+ },
+ {
+  "id": 1057,
+  "what": "The life of St. Olga as published in the Pravoslavie.Ru church calendar (life6777).",
+  "body_file": "description_holiday/1057.ru.txt",
+  "source": {
+   "name": "Православие.Ru — Православный церковный календарь",
+   "url": "https://days.pravoslavie.ru/Life/life6777.htm",
+   "license": "© Православие.Ru. Перепечатка разрешена при условии ссылки на Православие.Ru",
+   "license_url": "https://pravoslavie.ru/"
+  },
+  "notes": {
+   "ru": "Текст перепечатан с сайта Православие.Ru (ссылка выше); сайт разрешает перепечатку при условии ссылки на источник.",
+   "en": "The Russian text is reprinted from Pravoslavie.Ru, linked above, whose terms allow reuse with a reference to the source."
+  },
+  "credits": {
+   "en": {
+    "src_name": "English translation by Vandengrid LLC of the text published by Pravoslavie.Ru",
+    "src_license": "Translation: MIT License (Vandengrid LLC). Russian text: © Pravoslavie.Ru, used with a reference to the source, as its terms allow",
+    "src_license_url": "https://pravoslavie.ru/",
+    "src_note": "A complete translation of the Russian text published by Pravoslavie.Ru (linked above), whose terms allow reuse with a reference to the source: nothing is shortened or added. Names of saints follow the usage of the Russian Orthodox Church Outside of Russia, and of the Orthodox Church in America where ROCOR has no English form. Scripture is quoted from Brenton's Septuagint (Old Testament) and the King James Version (New Testament), both public domain. Switch the language to read the Russian original."
+   }
+  },
+  "sources": [
+   "https://days.pravoslavie.ru/Life/life6777.htm",
+   "https://pravoslavie.ru/"
+  ]
+ },
+ {
+  "id": 2210,
+  "what": "The account of the Narva Icon as published in the Pravoslavie.Ru church calendar (life4442).",
+  "body_file": "description_holiday/2210.ru.txt",
+  "source": {
+   "name": "Православие.Ru — Православный церковный календарь",
+   "url": "https://days.pravoslavie.ru/Life/life4442.htm",
+   "license": "© Православие.Ru. Перепечатка разрешена при условии ссылки на Православие.Ru",
+   "license_url": "https://pravoslavie.ru/"
+  },
+  "notes": {
+   "ru": "Текст перепечатан с сайта Православие.Ru (ссылка выше); сайт разрешает перепечатку при условии ссылки на источник.",
+   "en": "The Russian text is reprinted from Pravoslavie.Ru, linked above, whose terms allow reuse with a reference to the source."
+  },
+  "credits": {
+   "en": {
+    "src_name": "English translation by Vandengrid LLC of the text published by Pravoslavie.Ru",
+    "src_license": "Translation: MIT License (Vandengrid LLC). Russian text: © Pravoslavie.Ru, used with a reference to the source, as its terms allow",
+    "src_license_url": "https://pravoslavie.ru/",
+    "src_note": "A complete translation of the Russian text published by Pravoslavie.Ru (linked above), whose terms allow reuse with a reference to the source: nothing is shortened or added. Names of saints follow the usage of the Russian Orthodox Church Outside of Russia, and of the Orthodox Church in America where ROCOR has no English form. Scripture is quoted from Brenton's Septuagint (Old Testament) and the King James Version (New Testament), both public domain. Switch the language to read the Russian original."
+   }
+  },
+  "sources": [
+   "https://days.pravoslavie.ru/Life/life4442.htm",
+   "https://pravoslavie.ru/"
+  ]
+ },
+ {
+  "id": 2407,
+  "what": "The record of Hieromartyr Eustathius Malakhovsky published by the Metropolitan district of the Russian Orthodox Church in Kazakhstan, in Russian and in English.",
+  "body_file": "description_holiday/2407.ru.txt",
+  "source": {
+   "name": "Православная Церковь Казахстана (pck.kz) — «Евстафий Владимирович Малаховский»",
+   "url": "https://pck.kz/saints-and-shrines/saint/74-evstafiy-vladimirovich-malahovskiy/",
+   "license": "© Митрополичий округ в Республике Казахстан. Использование материалов разрешено при условии наличия активной ссылки на сайт",
+   "license_url": "https://pck.kz/",
+   "ai_translation": "n"
+  },
+  "notes": {
+   "ru": "Текст опубликован на сайте Митрополичьего округа Русской Православной Церкви в Республике Казахстан (ссылка выше); использование материалов разрешено при наличии активной ссылки на сайт.",
+   "en": "The Russian text is published by the Metropolitan district of the Russian Orthodox Church in the Republic of Kazakhstan (linked above), which allows use of its materials with an active link to the site."
+  },
+  "credits": {
+   "en": {
+    "src_name": "The Orthodox Church of Kazakhstan (pck.kz) — “Evstafy Vladimirovich Malakhovsky”",
+    "src_url": "https://pck.kz/en/saints-and-shrines/saint/74-evstafiy-vladimirovich-malahovskiy/",
+    "src_license": "Copyright © 2024 Metropolitan district in the Republic of Kazakhstan. Use of materials is permitted provided there is an active link to the site",
+    "src_license_url": "https://pck.kz/en/",
+    "src_note": "The English text as published by the Metropolitan district of the Russian Orthodox Church in the Republic of Kazakhstan (linked above). Switch the language to read its Russian version.",
+    "ai_translation": "n"
+   }
+  },
+  "sources": [
+   "https://pck.kz/saints-and-shrines/saint/74-evstafiy-vladimirovich-malahovskiy/",
+   "https://pck.kz/en/saints-and-shrines/saint/74-evstafiy-vladimirovich-malahovskiy/"
+  ]
+ },
+ {
+  "id": 2483,
+  "what": "OrthodoxWiki article “Andronik (Nikolsky) of Perm”, published in English with its dates corrected; Russian translation by Vandengrid LLC.",
+  "body_file": "description_holiday/2483.ru.txt",
+  "source": {
+   "name": "OrthodoxWiki — «Andronik (Nikolsky) of Perm» (русский перевод: Vandengrid LLC)",
+   "url": "https://orthodoxwiki.org/Andronik_(Nikolsky)_of_Perm",
+   "license": "CC BY-SA 2.5 (OrthodoxWiki); русский перевод — тоже CC BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "ai_translation": "y"
+  },
+  "notes": {
+   "ru": "Русский текст — перевод статьи OrthodoxWiki «Andronik (Nikolsky) of Perm» (ссылка выше), лицензия CC BY-SA 2.5; при переводе использованы формулировки статьи русской Википедии «Андроник (Никольский)» (CC BY-SA 4.0). Даты исправлены по сравнению с текстом OrthodoxWiki: день памяти 20 июня (а не 4 июня); епископ Пермский и Кунгурский с 1916 года (а не с 1917); 12 и 16 апреля 1918 года не приходились на Вербное воскресенье и Великий четверг, и эти слова убраны; арест 17 июня (а не 17 июля); мученическая кончина 20 июня 1918 года (а не 7 июля). Даты 1918 года начиная с апреля даны по новому стилю.",
+   "en": "The Russian text is our translation of the OrthodoxWiki article (linked above), licensed CC BY-SA 2.5; its wording draws on the Russian Wikipedia article on him (CC BY-SA 4.0). Dates corrected from the OrthodoxWiki text: the feast day June 20 (not June 4); Bishop of Perm and Kungur from 1916 (not 1917); April 12 and April 16, 1918 were not Palm Sunday and Holy Thursday, so those words were removed; the arrest June 17 (not July 17); the martyrdom June 20, 1918 (not July 7). The 1918 dates from April on are New Style."
+  },
+  "credits": {
+   "en": {
+    "src_name": "OrthodoxWiki — “Andronik (Nikolsky) of Perm”",
+    "src_url": "https://orthodoxwiki.org/Andronik_(Nikolsky)_of_Perm",
+    "src_license": "CC BY-SA 2.5 (OrthodoxWiki contributors)",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "src_note": "The text of the OrthodoxWiki article (linked above), as published, with its dates corrected. Dates corrected from the OrthodoxWiki text: the feast day June 20 (not June 4); Bishop of Perm and Kungur from 1916 (not 1917); April 12 and April 16, 1918 were not Palm Sunday and Holy Thursday, so those words were removed; the arrest June 17 (not July 17); the martyrdom June 20, 1918 (not July 7). The 1918 dates from April on are New Style. Switch the language to read the Russian translation.",
+    "ai_translation": "n"
+   }
+  },
+  "sources": [
+   "https://orthodoxwiki.org/Andronik_(Nikolsky)_of_Perm",
+   "https://pravenc.ru/text/115382.html",
+   "https://azbyka.ru/days/sv-andronik-nikolskij",
+   "https://creativecommons.org/licenses/by-sa/2.5/"
+  ]
+ },
+ {
+  "id": 2603,
+  "what": "English Wikipedia article “Ambrose Gudko”, as published; Russian translation by Vandengrid LLC.",
+  "body_file": "description_holiday/2603.ru.txt",
+  "source": {
+   "name": "Википедия (англ.) — «Ambrose Gudko» (русский перевод: Vandengrid LLC)",
+   "url": "https://en.wikipedia.org/wiki/Ambrose_Gudko",
+   "license": "CC BY-SA 4.0 (авторы Википедии); русский перевод — тоже CC BY-SA",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "ai_translation": "y"
+  },
+  "notes": {
+   "ru": "Русский текст — перевод статьи английской Википедии «Ambrose Gudko» (ссылка выше), лицензия CC BY-SA 4.0; при переводе использованы формулировки статьи русской Википедии «Амвросий (Гудко)». Сноски опущены.",
+   "en": "The Russian text is our translation of the English Wikipedia article (linked above), licensed CC BY-SA 4.0; its wording draws on the Russian Wikipedia article on him. Footnote markers are omitted."
+  },
+  "credits": {
+   "en": {
+    "src_name": "Wikipedia — “Ambrose Gudko”",
+    "src_url": "https://en.wikipedia.org/wiki/Ambrose_Gudko",
+    "src_license": "CC BY-SA 4.0 (Wikipedia contributors)",
+    "src_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "src_note": "The text of the English Wikipedia article (linked above), as published; footnote markers and the Russian spelling of his name are omitted. Switch the language to read the Russian translation.",
+    "ai_translation": "n"
+   }
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ambrose_Gudko",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ]
+ },
+ {
+  "id": 3830,
+  "what": "The paragraph on Hieroconfessor Michael Novitsky from the article «Гонимая Церковь» on the site of the parish of the icon «Всех скорбящих Радость», Minsk.",
+  "body_file": "description_holiday/3830.ru.txt",
+  "source": {
+   "name": "Сайт прихода иконы Божией Матери «Всех скорбящих Радость» (Минск) — «Гонимая Церковь»",
+   "url": "http://www.sobor.by/hoteev_gonimaja_ch.htm",
+   "license": "При использовании материалов сайт просит давать ссылку на сайт прихода",
+   "license_url": "http://www.sobor.by/hoteev_gonimaja_ch.htm",
+   "ai_translation": "n"
+  },
+  "notes": {
+   "ru": "Текст — абзац о священноисповеднике Михаиле из статьи «Гонимая Церковь» на сайте прихода иконы «Всех скорбящих Радость» в Минске (ссылка выше); сайт просит при использовании материалов давать ссылку на него.",
+   "en": "The Russian text is the paragraph on Hieroconfessor Michael from the article “The Persecuted Church” on the site of the parish of the icon “Joy of All Who Sorrow” in Minsk (linked above), which asks for a link when its materials are used."
+  },
+  "credits": {
+   "en": {
+    "src_name": "English translation by Vandengrid LLC of the text published by the parish of the icon “Joy of All Who Sorrow”, Minsk",
+    "src_license": "Translation: MIT License (Vandengrid LLC). Russian text: used with a link to the source, as the site asks",
+    "src_license_url": "http://www.sobor.by/hoteev_gonimaja_ch.htm",
+    "src_note": "A complete translation of the Russian paragraph published by the parish (linked above). Switch the language to read the Russian text.",
+    "ai_translation": "y"
+   }
+  },
+  "sources": [
+   "http://www.sobor.by/hoteev_gonimaja_ch.htm"
+  ]
+ }
+]

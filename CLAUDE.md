@@ -335,10 +335,34 @@ package — the generic, store-portable choice.
   translation at all, degrades to Russian rather than to a blank. The English
   feast/remembrance names follow ROCOR / Jordanville (Slavic-tradition) usage
   ("Theophany", "the Meeting of the Lord", "the Exaltation of the Cross"). Adding
-  a language is one map in `_byLanguage`; the DB-backed content (saints, prayers,
-  Bible) has no translations yet and correctly shows Russian via the same
-  fallback. `test/content_l10n_test.dart` guards it — including that the feast and
-  remembrance screens render **no Cyrillic** in English mode.
+  a language is one map in `_byLanguage`. `test/content_l10n_test.dart` guards it —
+  including that the feast and remembrance screens render **no Cyrillic** in
+  English mode.
+- **Saints' lives and icon histories are translated per entry (db v130+).**
+  Rules, file format and the English style guide: [docs/translation/](docs/translation/README.md)
+  (`EN_TRANSLATION.md` for English). The Russian stays in `description_holiday`;
+  translations are rows of **`description_holiday_l10n` (`_id, lang`, the same text
+  columns, `src_*` provenance, `ru_sha1`)**, so a new language is new rows, never a
+  schema change. Their source of truth is one file per entry per language,
+  `content/l10n/description_holiday/<lang>/<id>.txt`, built into the DB by
+  `tool/content_l10n/content_l10n.py build` (then bump `_dbVersion`); `check`
+  enforces paragraph/line alignment with the Russian, the tags, no Cyrillic, and the
+  language's forbidden forms. `Repository.holidayDescription(id, lang:)` falls back
+  to Russian per entry; the router opens a life in the interface language; the
+  reader shows a translated life's credits behind the **info** button and offers
+  the language switch (`DetailScreen.lifeId`); the Menologion list and search show
+  translated names (Russian search still works). No ROCOR or OCA English lives can
+  be bundled (searched 2026-12-18, see the guide), so the English entries are
+  complete translations of the Russian. **First set: the 408 entries linked from
+  September.** Guarded by `test/description_l10n_test.dart` and
+  `test/detail_screen_life_test.dart`.
+- **Validated corrections of the Russian source (db v130+).** Plain mistakes found while translating
+  (a one-letter slip in a name, a wrong year or century) are checked against ROCOR, the OCA, the
+  Russian Church (pravenc.ru, patriarchia.ru) and Wikipedia; confirmed ones live in
+  `content/corrections/description_holiday.json` (find/replace, a note per language, sources). The
+  tool applies them to the Russian rows on every run (idempotent) and writes `content_corrections
+  (tbl, _id, lang, note)`; the reader appends the note in the reader's language to the info panel.
+  The translations are corrected the same way and `rehash`ed. 68 corrections in 50 September entries.
 - **The day-view daily commemorations are translated in the DB (db v113–v125,
   now complete for the whole year).** The *fixed* (year-independent) commemoration
   lists — `ru_great_holiday`, `ru_big_holiday`, `ru_holiday`, `ru_icon_holiday` in
