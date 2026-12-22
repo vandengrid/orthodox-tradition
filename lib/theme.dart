@@ -18,6 +18,10 @@ const kLiturgicalRed = Color(0xFFAA2C2C);
 /// than the framework default without disturbing the rest of the chrome.
 const double kContentFontScale = 1.06;
 
+/// The widest a dialog grows, Material's recommended dialog width; narrower
+/// screens keep the usual side insets.
+const double kDialogMaxWidth = 560;
+
 /// Night-theme variant of [kLiturgicalRed].
 ///
 /// Light enough to clear 4.5:1 against both the dark surface and the
@@ -309,6 +313,12 @@ ThemeData buildTheme(Brightness brightness) {
       collapsedTextColor: scheme.onSurface,
     ),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant),
+    // Dialogs size to their content, so a long paragraph (the AI-translation
+    // notice, the Bible source note) stretched them across a wide desktop or
+    // browser window. Capped at Material's recommended dialog width.
+    dialogTheme: const DialogThemeData(
+      constraints: BoxConstraints(minWidth: 280, maxWidth: kDialogMaxWidth),
+    ),
     cardTheme: CardThemeData(
       color: scheme.surfaceContainerLow,
       surfaceTintColor: Colors.transparent,
