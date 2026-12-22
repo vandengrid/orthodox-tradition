@@ -14,6 +14,7 @@ import 'package:orthodox_way/data/repository.dart';
 import 'package:orthodox_way/data/tropari.dart';
 import 'package:orthodox_way/screens/detail_screen.dart';
 import 'package:orthodox_way/screens/home_screen.dart';
+import 'package:orthodox_way/settings_controller.dart';
 import 'package:orthodox_way/theme.dart';
 import 'package:orthodox_way/theme_controller.dart';
 import 'package:orthodox_way/util/commemoration.dart';
@@ -38,11 +39,14 @@ void main() {
     await TestDatabase.open();
     // Resolved here: awaiting sqlite inside a widget-test body deadlocks under
     // the fake-async clock.
-    today = (await Repository.instance.dayInfo(DateTime.now()))!;
+    // The screen reads the fasting rule from the settings; ask for the same.
+    final rule = SettingsController.instance.fastRule;
+    today = (await Repository.instance.dayInfo(DateTime.now(), fastRule: rule))!;
     troparia = Tropari.split(today.tropariaClean);
     for (var i = 0; i < 14; i++) {
       final info =
-          (await Repository.instance.dayInfo(DateTime.now().add(Duration(days: i))))!;
+          (await Repository.instance.dayInfo(DateTime.now().add(Duration(days: i)),
+              fastRule: rule))!;
       if (info.fastDegree.isFast) {
         fastOffset = i;
         fastDegree = info.fastDegree;
