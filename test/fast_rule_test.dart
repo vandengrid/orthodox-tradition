@@ -184,9 +184,10 @@ void main() {
 
     test('a choice persists and an unknown stored value falls back', () async {
       final c = SettingsController.instance;
-      await c.setFastRule(FastRule.typikon);
+      // The default is the Typikon, so choose the other rule to see a write.
+      await c.setFastRule(FastRule.mp);
       expect((await SharedPreferences.getInstance())
-          .getString(SettingsController.fastRuleKey), FastRule.typikon);
+          .getString(SettingsController.fastRuleKey), FastRule.mp);
       SharedPreferences.setMockInitialValues(
           {SettingsController.interfaceKey: 'ru',
            SettingsController.fastRuleKey: 'sindarin'});
